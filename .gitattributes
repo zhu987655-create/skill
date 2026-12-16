@@ -1,0 +1,5 @@
+embedded-firmware-style/** -text
+*.zip binary
+/Install-Embedded-Firmware.cmd text eol=crlf
+/README.md text eol=lf
+/embedded-firmware-style-guide.md text eol=lf
