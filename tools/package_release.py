@@ -38,6 +38,8 @@ def source_files():
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
             raise ValueError(f"不打包符号链接或重解析点 {path}")
         rel = path.relative_to(SOURCE).as_posix()
+        if rel.split("/")[0].casefold() in {"custom", "patches", "records"}:
+            raise ValueError(f"个人目录不可发布，请移出源码 {path}")
         if rel.casefold() in seen:
             raise ValueError(f"Windows 文件名冲突 {rel}")
         seen.add(rel.casefold())

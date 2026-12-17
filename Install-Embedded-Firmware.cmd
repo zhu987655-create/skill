@@ -9,6 +9,7 @@ powershell.exe -NoLogo -NoProfile -NonInteractive -Command ^
   "  & ([scriptblock]::Create($parts[1]))" ^
   "} catch { [Console]::Error.WriteLine('Install failed: ' + $_.Exception.Message); exit 1 }"
 set "result=%errorlevel%"
+if not "%result%"=="0" echo If you use personal rules or patches, run Update-Embedded-Firmware.cmd instead.
 if /i not "%~1"=="--no-pause" pause
 exit /b %result%
 

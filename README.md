@@ -2,13 +2,45 @@
 
 面向 Codex 的通用嵌入式 C/C++ 开发技能，适用于从零编写模块、移植驱动、维护已有工程和排查故障。没有指定芯片时，可以先完成可独立验证的逻辑。已有项目沿用实际 SDK、目录结构和构建方式。
 
-## 安装到 Windows 本地 Codex
+## Windows 快速开始
 
-1. [下载整个仓库](https://github.com/zhu987655-create/skill/archive/refs/heads/main.zip) 并解压一层。保留同一目录下的 [安装程序](Install-Embedded-Firmware.cmd)、[发布清单](manifest.json) 和清单中 `archive` 指定的 ZIP。里面的 ZIP 保持原样。
-2. 确认文件来自可信的同一版本后，双击 `Install-Embedded-Firmware.cmd`。安装器使用 Windows PowerShell，在本机校验整个 ZIP、文件列表和逐项 SHA-256。安装无需 Python 或网络。
-3. 安装到当前用户的 `%CODEX_HOME%\skills\embedded-firmware-style`。未设置 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\skills\embedded-firmware-style`。在 Codex 新对话中输入 `$embedded-firmware-style` 并描述任务。
+[下载完整仓库](https://github.com/zhu987655-create/skill/archive/refs/heads/main.zip)，解压外层 ZIP。保留同一版本的 [发布清单](manifest.json)、清单指定的内部 ZIP、脚本和 `tools/` 目录。
 
-**已有安装**  再次运行只做校验。已有文件被修改、缺失或多出文件时，程序会停止并保留原目录。需要替换版本时，先将旧目录完整备份到技能目录之外，再运行安装器。不要同时保留两份可被 Codex 扫描到的技能。
+| 需求 | 双击运行 | 环境 |
+| --- | --- | --- |
+| 首次使用、添加个人规则、应用补丁或切换新版 | [Update-Embedded-Firmware.cmd](Update-Embedded-Firmware.cmd) | Python 3.9+，只需标准库 |
+| 恢复上次变更之前的文件 | [Rollback-Embedded-Firmware.cmd](Rollback-Embedded-Firmware.cmd) | Python 3.9+，需要已有历史快照 |
+| 只安装或验证未改动的基础版 | [Install-Embedded-Firmware.cmd](Install-Embedded-Firmware.cmd) | Windows PowerShell，无需 Python |
+
+安装后在 Codex 新对话中输入 `$embedded-firmware-style` 并说明任务。工具在本地运行，不联网拉取更新，也不会上传你的配置。
+
+## 设置个人规则
+
+1. 先运行一次 `Update-Embedded-Firmware.cmd`，它会显示个人目录。默认在 `%USERPROFILE%\.codex\embedded-firmware-style\`。如果设置了 `CODEX_HOME`，请使用 `%CODEX_HOME%\embedded-firmware-style\`。
+2. 打开个人目录里的 `custom\rules.md`，写入你需要的规则，保存为 UTF-8。例如「新增 C 模块时，引脚和器件型号放在头文件中，业务层通过参数选择设备」。也可参考 [个人规则示例](examples/custom/rules.md)。
+3. 再次运行 `Update-Embedded-Firmware.cmd`。管理器把个人资料复制到安装目录下的 `custom/`，并在安装版 `SKILL.md` 中加入读取规则的指引。空规则文件不会改变技能入口。
+
+升级时下载新版完整仓库，解压到新文件夹后运行其中的更新脚本。继续使用原来的 `CODEX_HOME` 即可。个人目录与仓库分开，日常改规则无需重新打包。
+
+## 修改现有文件或应用补丁
+
+将可信补丁放在个人目录的 `patches/` 下。管理器按相对文件名排序，从已校验的原版重新应用每份补丁。可以先复制 [JSON 替换示例](examples/patches/010-interface.json) 或 [统一差异示例](examples/patches/020-verification.patch) 试用。示例默认不启用。
+
+- 新增资料放进 `custom/`，在 `rules.md` 中按需引用。修改原有文件用 `.json`、`.patch` 或 `.diff`。
+- 停用某份补丁时，给文件名追加 `.off`，然后重新运行更新脚本。补丁有先后依赖时，请同时检查后续补丁。
+- 若直接改过安装目录，管理器会比较上次生成的文件、本地实装文件和本次生成的文件。不同位置的改动可自动合并。同一位置发生冲突时会显示文件名和原因，保留原安装。
+
+详见 [个性化、首次接管和恢复说明](PERSONALIZATION.md)。只想查看变化时，在解压后的仓库根目录运行以下命令。
+
+```powershell
+python tools/manage_skill.py preview
+```
+
+## 基础安装说明
+
+两种安装方式都将技能放到 `%CODEX_HOME%\skills\embedded-firmware-style`。未设置 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\skills\embedded-firmware-style`。请勿同时安装多份。
+
+`Install-Embedded-Firmware.cmd` 会核对 ZIP、文件列表和逐项 SHA-256。已有安装与原版不同时会停止，保留原目录。使用个人规则后请用 `Update-Embedded-Firmware.cmd` 管理更新。
 
 **校验失败**  先重新下载同一次提交的安装程序、清单和 ZIP。清单可发现损坏、漏文件和混用版本，无法证明被同时替换的清单与 ZIP 来自可信发布者。请从可信仓库获取文件。
 
@@ -47,4 +79,4 @@ python tools/package_release.py --check
 
 - `archive` 记录当前包名。需要换名时使用 `python tools/package_release.py --archive next.zip`，下次打包会沿用新名称。旧 ZIP 由维护者决定是否保留。
 - `version` 用 ZIP 的 SHA-256 前 16 位生成简短标识，实际校验使用完整的 `sha256`。文件数 `fileCount` 和逐文件记录 `files` 都从本次源码生成。
-- 在 Windows 上运行 `python tools/test_release.py -v` 可用临时目录测试发布和安装流程，不改动当前用户的安装。
+- 在 Windows 上运行 `python -B -m unittest discover -s tools -v` 可用临时目录测试发布、安装、补丁、合并和回滚，不改动当前用户的安装。
