@@ -123,14 +123,52 @@ def _function(words, owner):
     return candidates[0]
 
 
-def _functions(tokens):
+def _guard_pair(tokens, i, text):
+    """只合并函数内两段同条件的单层开、闭括号，保留原文和行号。"""
+    j = i + 1
+    while j < len(tokens) and not tokens[j][0].startswith("#") and tokens[j][0] not in ("{", "}"):
+        j += 1
+    if j + 1 >= len(tokens) or tokens[j][0] != "{" or tokens[j + 1][0] != "#endif":
+        return ()
+    # 公共区必须能独立配平，不能跨越当前函数的结束位置。
+    k, level = j + 2, 0
+    while k < len(tokens) and not tokens[k][0].startswith("#"):
+        word = tokens[k][0]
+        level += (word == "{") - (word == "}")
+        if level < 0:
+            return ()
+        k += 1
+    if (level or k + 2 >= len(tokens) or tokens[k][0] != tokens[i][0]
+            or tokens[k + 1][0] != "}" or tokens[k + 2][0] != "#endif"):
+        return ()
+    # 中途的 #define、#undef 等会使条件失效。仅接受单行的常规宏条件。
+    if text.count("#", tokens[i][1], tokens[k + 2][2]) != 4:
+        return ()
+    def condition(token):
+        pos = token[2]
+        return text[pos:text.find("\n", pos)].strip()
+    guard = condition(tokens[i])
+    if (guard != condition(tokens[k]) or not re.fullmatch(r"[A-Za-z0-9_()!&| \t]+", guard)
+            or "__" in guard):
+        return ()
+    return j + 1, k, k + 2
+
+
+def _functions(tokens, text):
     header, scopes = [], [None]
     # 每个条件块独立记住入口和各分支结束时的花括号深度，不拼加互斥分支。
     branches = []
     depth, name = 0, None
-    for token in tokens:
+    tokens, paired = list(tokens), ()
+    for i, token in enumerate(tokens):
         word = token[0]
+        if i in paired:
+            continue
         if word.startswith("#if"):
+            if depth and name:
+                paired = _guard_pair(tokens, i, text)
+                if paired:
+                    continue
             branches.append((depth, set(), False))
             continue
         if branches and (word.startswith("#el") or word == "#endif"):
@@ -208,7 +246,7 @@ def extract_blocks(text: str, path: str) -> list[dict]:
     tokens = _tokens(text, rtl)
     newlines = [m.end() for m in re.finditer("\n", text)]
     blocks = []
-    for name, first, last in (_modules(tokens) if rtl else _functions(tokens)):
+    for name, first, last in (_modules(tokens) if rtl else _functions(tokens, text)):
         start, end = first[1], last[2]
         blocks.append({
             "name": name, "start": bisect_right(newlines, start) + 1,

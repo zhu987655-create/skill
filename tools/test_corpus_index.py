@@ -26,6 +26,7 @@ class CorpusIndexTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.dest = Path(tmp.name) / "index.sqlite3"
+        self.checkpoint = self.dest.with_name("index.sqlite3.resume.sqlite3")
         self.catalog = Path(tmp.name) / "sources.json"
         self.src = dict(id="sample", host="github", repo="test/sample", branch="main",
                         revision=REV, license="MIT", license_path="LICENSE",
@@ -100,6 +101,68 @@ class CorpusIndexTests(unittest.TestCase):
         self.sync()
         self.src["files"].append(dict(path="src/absent.c", tags="adc"))
         self.check_failed_update()
+
+    def test_resume_after_rate_limit_skips_rejected_files_and_keeps_old_index(self):
+        self.sync()
+        original = self.dest.read_bytes()
+        self.src["revision"] = "b" * 40
+        self.src["files"].extend([dict(path="bad.c", tags="adc"), dict(path="last.c", tags="adc")])
+        invalid = CODE.replace(b"MIT", b"GPL-3.0-only").replace(b"clamp", b"discard_me")
+        self.fetch.side_effect = [MIT, CODE, invalid, OSError("HTTP 429")]
+        with self.assertRaisesRegex(ValueError, "429"):
+            self.sync(resume=True)
+        self.assertEqual(self.dest.read_bytes(), original)
+        with closing(sqlite3.connect(self.checkpoint)) as db:
+            self.assertEqual({r[0] for r in db.execute("SELECT path FROM cache")}, {PATH, "LICENSE"})
+        self.assertNotIn(b"discard_me", self.checkpoint.read_bytes())
+        self.fetch.reset_mock()
+        self.fetch.side_effect = [invalid, CODE.replace(b"clamp", b"last")]
+        self.assertEqual(self.sync(resume=True), {"resume": 2, "api": 2})
+        self.assertEqual([c.args[-1] for c in self.fetch.call_args_list], ["bad.c", "last.c"])
+        self.assertFalse(self.checkpoint.exists())
+
+    def test_offline_resume_after_failed_replace(self):
+        with patch.object(index.os, "replace", side_effect=OSError("busy")), self.assertRaises(OSError):
+            self.sync(resume=True)
+        self.assertFalse(self.dest.exists())
+        self.fetch.reset_mock()
+        self.assertEqual(self.sync(resume=True, offline=True), {"resume": 2})
+        self.assertFalse(self.checkpoint.exists())
+        self.fetch.assert_not_called()
+
+    def test_corrupt_resume_rejected_until_refresh(self):
+        self.src["files"].append(dict(path="last.c", tags="adc"))
+        self.fetch.side_effect = [MIT, CODE, OSError("lost")]
+        with self.assertRaisesRegex(ValueError, "lost"):
+            self.sync(resume=True)
+        with closing(sqlite3.connect(self.checkpoint)) as db:
+            db.execute("UPDATE cache SET body=? WHERE path=?", (CODE + b"\n", PATH))
+            db.commit()
+        mirror = self.dest.parent / "mirror"
+        for path, body in {**self.data, "last.c": CODE}.items():
+            file = mirror / "github/test/sample" / REV / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(body)
+        self.fetch.reset_mock()
+        with self.assertRaisesRegex(ValueError, "--refresh"):
+            self.sync(resume=True, offline=True, mirror=mirror)
+        self.assertTrue(self.checkpoint.exists())
+        self.assertFalse(self.dest.exists())
+        self.assertEqual(self.sync(resume=True, offline=True, refresh=True, mirror=mirror), {"mirror": 3})
+        self.assertFalse(self.checkpoint.exists())
+        self.fetch.assert_not_called()
+
+    def test_resume_does_not_touch_unrelated_file(self):
+        with closing(sqlite3.connect(self.checkpoint)) as db:
+            db.execute("CREATE TABLE personal(note TEXT)")
+        original = self.checkpoint.read_bytes()
+        with self.assertRaises(ValueError):
+            self.sync(resume=True, refresh=True)
+        self.fetch.assert_not_called()
+        self.assertEqual(self.checkpoint.read_bytes(), original)
+        self.assertFalse(self.dest.exists())
+        self.assertEqual(self.sync(), {"api": 2})
+        self.assertEqual(self.checkpoint.read_bytes(), original)
 
     def test_corrupt_cache_keeps_index_until_refresh(self):
         self.sync()

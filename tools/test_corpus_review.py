@@ -49,6 +49,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len(validate_reviews([self.row, second], {"a": self.source, "b": other})), 2)
         for metadata, review in (
             (dict(other, host="gitee", repo="Demo/Board.git"), second),
+            (dict(other, host="gitee", repo="De-mo/Bo_ard"), second),
             (dict(other, fingerprint=self.row["fingerprint"]), dict(second, fingerprint=self.row["fingerprint"])),
             (other, dict(second, prompt=" ｇｐｉｏ 读取 ")),
         ):

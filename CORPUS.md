@@ -5,7 +5,7 @@
 ## 快速使用
 
 ```powershell
-python -B -X utf8 tools/corpus.py sync
+python -B -X utf8 tools/corpus.py sync --resume
 python -B -X utf8 tools/corpus.py stats
 python -B -X utf8 tools/corpus.py check
 python -B -X utf8 tools/corpus.py search "STM32 I2C 主机发送 DMA"
@@ -35,9 +35,20 @@ python -B tools/manage_skill.py apply --with-corpus
 
 ## 来源与更新
 
-第一批覆盖 GitHub 的 STM32F4 HAL、ESP-IDF、Pico SDK、Bosch BME280、FreeRTOS、Zephyr、littlefs、TinyUSB、MicroPython、micro:bit 和 OpenTitan，以及 Gitee 的 AHT10 驱动与 RT-Thread 定时器。只采样清单中的具体文件。RTL 样本是 UART 和 I2C 模块。没有采集未公开的产品固件、原理图或 PCB。
+本轮从 13 个来源的 24 份源码扩充至 61 个来源的 278 份源码。GitHub 有 59 个来源，Gitee 保留 AHT10 驱动和 RT-Thread 定时器。RT-Thread 其他内核文件来自 GitHub 同一提交。两处镜像共享审核配额，按仓库名归为 60 组。采集范围限于清单内的公开文件，不包含未公开的产品固件、原理图或 PCB。
+
+| 范围 | 代表性内容 |
+| --- | --- |
+| 芯片与驱动 | STM32F4/G4、ESP-IDF、Pico SDK、NXP MCUXpresso、HPMicro、Bouffalo、Bosch、ST MEMS、Sensirion |
+| 实时系统与存储 | FreeRTOS、RT-Thread、Zephyr、CMSIS-RTX、AT24Cxx、W25Qxx、FlashDB、littlefs |
+| 通信与界面 | TinyUSB、nanoMODBUS、coreMQTT、coreHTTP、libcanard、LVGL、U8g2 |
+| 产品与算法 | ESP-BOX-3、M5Core2、micro:bit、Pimoroni、Pololu、Adafruit、CMSIS-DSP、CMSIS-NN |
+| 硬件逻辑 | OpenTitan、AXI、AXI Stream、I2C、UART、消抖和仲裁等 Verilog / SystemVerilog 模块 |
+
+本轮使用核验过 Git 对象摘要的本地镜像离线构建，缓存含 278 份源码和 59 份独立许可文件。部分文件直接使用文件头的完整许可。共提取 7,956 个实现，279 个未过评分门槛，10 个通过评分的重复项已合并，得到 7,667 个可检索指纹。公开仓库只提供清单、工具、说明和检索用例。下次更新上游或调整规则后，以本机 `stats` 为准。
 
 - 默认按每项的 `revision` 读取固定提交。相同平台、仓库、版本和路径的缓存先核对 SHA-256 再复用。`sync --offline` 仅用缓存或指定镜像重建。`--refresh` 忽略数据库缓存。
+- `sync --resume` 每处理完一份通过文件筛选的源码，就把原文和许可保存在数据库旁的 `.resume.sqlite3` 暂存库。遇到限流等错误，等待服务恢复后对同一个数据库和清单重跑原命令。按续传库、现有索引、指定镜像、公开 API 的顺序查找，重新提取和打分。正式索引更新成功后清理暂存库。加 `--refresh` 会清空已有续传进度，恢复时请去掉它。分支头可能变动，长批次优先使用固定提交。
 - `sync --latest` 先把配置的分支解析为完整提交号，再读取该次提交。它不修改来源清单。用 `snapshot` 保存实际版本，后续用 `--catalog` 指向快照。再次直接运行 `sync` 会按默认清单更新。比较不同版本时建议分别保存数据库。
 - 只向 GitHub 和 Gitee 的公开 HTTPS API 发送匿名请求，不使用账号凭据，不跟随重定向。采集会发送配置中的仓库、版本和路径。请勿把私有工程信息放进联网清单。每份文件最多 1 MiB，校验返回的 Git blob 标识。网络错误、缓存损坏、无合格结果或数据库完整性检查失败时保留原索引。同步时发生的单文件质量拒收列在 `stats` 中，其余合格文件仍可入库。
 - 受限网络可指定已核实的本地镜像，按 `镜像根目录/平台/所有者/仓库/完整提交号/文件路径` 放置源码与许可。运行 `sync --offline --mirror 镜像根目录`。镜像由提供者负责核实来源，首次读取时计算的摘要只能用于后续比对。缓存不保留整份被拒收的文件，离线复查这类文件需要原始镜像。
@@ -48,16 +59,16 @@ python -B tools/manage_skill.py apply --with-corpus
 将清单复制为 `corpus/sources.local.json`，保留原来源再追加，也可以只选一部分。每项有唯一的 `id`、`host`、`repo`、`branch`、`revision`、`license`、`license_path` 以及文件列表 `files`。每个文件填写仓库相对路径 `path` 和描述平台、器件、总线及功能的 `tags`。完整许可写在每份文件头时，许可路径可填 `@self`。提交号用于复现，内容摘要由运行时计算。
 
 ```powershell
-python -B tools/corpus.py --db .corpus/next.sqlite3 sync --catalog corpus/sources.local.json --latest
+python -B tools/corpus.py --db .corpus/next.sqlite3 sync --catalog corpus/sources.local.json --resume
 python -B tools/corpus.py --db .corpus/next.sqlite3 snapshot -o .corpus/next.json
 python -B tools/corpus.py --db .corpus/next.sqlite3 check --cases corpus/checks.json
 ```
 
-[检索用例](corpus/checks.json) 覆盖首批清单中的 13 个仓库，并有 3 个预期无结果的查询。正例要求指定来源和符号出现在前三项。新增真正覆盖空结果的资料后，应同步修改相应用例。用例检查定位能力，不能证明代码功能或泛化效果。
+[检索用例](corpus/checks.json) 覆盖 61 个来源。74 个正例要求指定来源和符号出现在前三项，另有 4 个查询应返回空结果。扩充后，原来的 ESP32 串口接收与 Zephyr EEPROM 写入空结果用例改为正例。用例用于回归检查，不能证明代码功能或泛化效果。
 
 ## 质量筛选与溯源
 
-1. 文件初筛检查 UTF-8、生成文件标记、二进制、疑似凭据、SPDX 冲突及 MIT、BSD-3-Clause、Apache-2.0 的许可文本特征。检查有漏报和误报，训练、复制与发布用途需另行核实。
+1. 文件初筛检查 UTF-8、生成文件标记、二进制、疑似凭据、SPDX 冲突及 MIT、BSD-2-Clause、BSD-3-Clause、Apache-2.0 的许可文本特征。检查有漏报和误报，训练、复制与发布用途需另行核实。
 2. 按词法提取 C/C++ 函数和 Verilog/SystemVerilog 模块，保留相邻注释、行号、文件摘要和许可摘要。不会运行采集的代码、宏或构建脚本。预处理分支、宏生成的函数和复杂 C++ 定义可能遗漏或需要重新确认。
 3. 初始评分为 100。空实现、占位逻辑、过短或超长的实现、待修标记和缺少上下文会影响得分。清单默认门槛为 60。低分实现不进全文检索及审核队列，可在本地库追溯。有些简短但正确的回调或访问器也会被过滤。
 4. 去重指纹忽略注释和排版，保留字符串和词法边界。同一指纹在结果中只显示一次，`show` 可查其他出处。记录编号还绑定版本、文件内容、许可、位置和片段。改名、移植与近似实现仍需人工比对。
@@ -70,7 +81,7 @@ python -B tools/corpus.py candidates --per-repo 5 -o .corpus/review-001.jsonl
 python -B tools/corpus.py candidates --per-repo 5 --exclude .corpus/review-001.jsonl -o .corpus/review-002.jsonl
 ```
 
-每个仓库每轮最多取指定数量。可重复传入 `--exclude`，跳过已审核或已排队的指纹。候选只含元数据和待填字段，初始状态为 `pending`、`unconfirmed`。每行是一条 UTF-8 JSON 记录。只把已确认的条目另存为审核表，保留编号和指纹，根据事实填写以下内容。
+每组仓库每轮最多取指定数量，优先覆盖不同文件。分组忽略仓库名和组织名中的大小写及连字符、下划线、点号，跨平台同名镜像可能归为一组。可重复传入 `--exclude`，跳过已审核或已排队的指纹。候选只含元数据和待填字段，初始状态为 `pending`、`unconfirmed`。每行是一条 UTF-8 JSON 记录。只把已确认的条目另存为审核表，保留编号和指纹，根据事实填写以下内容。
 
 | 字段 | 填写依据 |
 | --- | --- |

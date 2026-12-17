@@ -18,6 +18,54 @@
         {
           "path": "Src/stm32f4xx_hal_uart.c",
           "tags": "STM32F4 HAL UART"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_spi.c",
+          "tags": "STM32F4 HAL SPI"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_adc.c",
+          "tags": "STM32F4 HAL ADC"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_dac.c",
+          "tags": "STM32F4 HAL DAC"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_can.c",
+          "tags": "STM32F4 HAL CAN"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_dma.c",
+          "tags": "STM32F4 HAL DMA"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_gpio.c",
+          "tags": "STM32F4 HAL GPIO"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_tim.c",
+          "tags": "STM32F4 HAL TIM"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_rtc.c",
+          "tags": "STM32F4 HAL RTC"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_iwdg.c",
+          "tags": "STM32F4 HAL IWDG"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_sram.c",
+          "tags": "STM32F4 HAL SRAM"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_i2s.c",
+          "tags": "STM32F4 HAL I2S"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_crc.c",
+          "tags": "STM32F4 HAL CRC"
         }
       ]
     },
@@ -37,6 +85,42 @@
         {
           "path": "src/rp2_common/hardware_spi/spi.c",
           "tags": "Pico SDK RP2040 SPI"
+        },
+        {
+          "path": "src/rp2_common/hardware_adc/adc.c",
+          "tags": "Pico SDK RP2040 adc"
+        },
+        {
+          "path": "src/rp2_common/hardware_dma/dma.c",
+          "tags": "Pico SDK RP2040 dma"
+        },
+        {
+          "path": "src/rp2_common/hardware_timer/timer.c",
+          "tags": "Pico SDK RP2040 timer"
+        },
+        {
+          "path": "src/rp2_common/hardware_flash/flash.c",
+          "tags": "Pico SDK RP2040 flash"
+        },
+        {
+          "path": "src/rp2_common/hardware_uart/uart.c",
+          "tags": "Pico SDK RP2040 uart"
+        },
+        {
+          "path": "src/rp2_common/hardware_gpio/gpio.c",
+          "tags": "Pico SDK RP2040 gpio"
+        },
+        {
+          "path": "src/rp2_common/hardware_clocks/clocks.c",
+          "tags": "Pico SDK RP2040 clocks"
+        },
+        {
+          "path": "src/rp2_common/hardware_pio/pio.c",
+          "tags": "Pico SDK RP2040 pio"
+        },
+        {
+          "path": "src/rp2_common/hardware_watchdog/watchdog.c",
+          "tags": "Pico SDK RP2040 watchdog"
         }
       ]
     },
@@ -71,6 +155,58 @@
         {
           "path": "components/esp_lcd/src/esp_lcd_panel_st7789.c",
           "tags": "ESP32 ESP-IDF ST7789 LCD"
+        },
+        {
+          "path": "components/esp_driver_uart/src/uart.c",
+          "tags": "ESP32 ESP-IDF UART RS485 DMA"
+        },
+        {
+          "path": "components/esp_driver_i2c/i2c_slave.c",
+          "tags": "ESP32 ESP-IDF I2C Slave"
+        },
+        {
+          "path": "components/esp_driver_spi/src/gpspi/spi_master.c",
+          "tags": "ESP32 ESP-IDF SPI Master"
+        },
+        {
+          "path": "components/esp_driver_gpio/src/gpio.c",
+          "tags": "ESP32 ESP-IDF GPIO interrupt"
+        },
+        {
+          "path": "components/esp_driver_ledc/src/ledc.c",
+          "tags": "ESP32 ESP-IDF LEDC PWM"
+        },
+        {
+          "path": "components/esp_driver_gptimer/src/gptimer.c",
+          "tags": "ESP32 ESP-IDF GPTimer timer"
+        },
+        {
+          "path": "components/esp_driver_mcpwm/src/mcpwm_timer.c",
+          "tags": "ESP32 ESP-IDF MCPWM motor PWM timer"
+        },
+        {
+          "path": "components/esp_driver_i2s/i2s_std.c",
+          "tags": "ESP32 ESP-IDF I2S Audio"
+        },
+        {
+          "path": "components/esp_adc/adc_oneshot.c",
+          "tags": "ESP32 ESP-IDF ADC"
+        },
+        {
+          "path": "components/esp_lcd/src/esp_lcd_panel_ssd1306.c",
+          "tags": "ESP32 ESP-IDF SSD1306 OLED"
+        },
+        {
+          "path": "components/esp_timer/src/esp_timer.c",
+          "tags": "ESP32 ESP-IDF timer"
+        },
+        {
+          "path": "components/esp_driver_rmt/src/rmt_tx.c",
+          "tags": "ESP32 ESP-IDF RMT TX"
+        },
+        {
+          "path": "components/esp_driver_pcnt/src/pulse_cnt.c",
+          "tags": "ESP32 ESP-IDF PCNT encoder"
         }
       ]
     },
@@ -113,6 +249,30 @@
         {
           "path": "source/drivers/MicroBitDisplay.cpp",
           "tags": "BBC microbit display LED"
+        },
+        {
+          "path": "source/drivers/MicroBitButton.cpp",
+          "tags": "BBC microbit MicroBitButton"
+        },
+        {
+          "path": "source/drivers/MicroBitAccelerometer.cpp",
+          "tags": "BBC microbit MicroBitAccelerometer"
+        },
+        {
+          "path": "source/drivers/MicroBitI2C.cpp",
+          "tags": "BBC microbit MicroBitI2C"
+        },
+        {
+          "path": "source/drivers/MicroBitSerial.cpp",
+          "tags": "BBC microbit MicroBitSerial"
+        },
+        {
+          "path": "source/drivers/MicroBitPin.cpp",
+          "tags": "BBC microbit MicroBitPin"
+        },
+        {
+          "path": "source/drivers/MicroBitThermometer.cpp",
+          "tags": "BBC microbit MicroBitThermometer"
         }
       ]
     },
@@ -132,6 +292,30 @@
         {
           "path": "stream_buffer.c",
           "tags": "FreeRTOS stream buffer"
+        },
+        {
+          "path": "tasks.c",
+          "tags": "FreeRTOS Kernel tasks"
+        },
+        {
+          "path": "timers.c",
+          "tags": "FreeRTOS Kernel timers"
+        },
+        {
+          "path": "event_groups.c",
+          "tags": "FreeRTOS Kernel event_groups"
+        },
+        {
+          "path": "list.c",
+          "tags": "FreeRTOS Kernel list"
+        },
+        {
+          "path": "portable/MemMang/heap_4.c",
+          "tags": "FreeRTOS Kernel heap_4"
+        },
+        {
+          "path": "portable/MemMang/heap_5.c",
+          "tags": "FreeRTOS Kernel heap_5"
         }
       ]
     },
@@ -151,6 +335,126 @@
         {
           "path": "drivers/serial/uart_nrfx_uarte.c",
           "tags": "Zephyr NRF UART UARTE"
+        },
+        {
+          "path": "drivers/eeprom/eeprom_at2x.c",
+          "tags": "Zephyr eeprom eeprom_at2x AT24 EEPROM I2C"
+        },
+        {
+          "path": "drivers/eeprom/eeprom_emulator.c",
+          "tags": "Zephyr eeprom eeprom_emulator"
+        },
+        {
+          "path": "drivers/eeprom/eeprom_simulator.c",
+          "tags": "Zephyr eeprom eeprom_simulator"
+        },
+        {
+          "path": "drivers/sensor/adi/adxl345/adxl345.c",
+          "tags": "Zephyr sensor adi adxl345 adxl345"
+        },
+        {
+          "path": "drivers/gpio/gpio_nrfx.c",
+          "tags": "Zephyr gpio gpio_nrfx"
+        },
+        {
+          "path": "drivers/display/display_st7789v.c",
+          "tags": "Zephyr display display_st7789v"
+        },
+        {
+          "path": "drivers/input/input_gpio_keys.c",
+          "tags": "Zephyr input input_gpio_keys button debounce 按键"
+        },
+        {
+          "path": "drivers/sensor/bosch/bmi270/bmi270.c",
+          "tags": "Zephyr sensor bosch bmi270 bmi270"
+        },
+        {
+          "path": "drivers/pwm/pwm_nrfx.c",
+          "tags": "Zephyr pwm pwm_nrfx"
+        },
+        {
+          "path": "drivers/i2c/i2c_nrfx_twim.c",
+          "tags": "Zephyr i2c i2c_nrfx_twim"
+        },
+        {
+          "path": "drivers/i2c/i2c_stm32_v2.c",
+          "tags": "Zephyr i2c i2c_stm32_v2"
+        },
+        {
+          "path": "drivers/can/can_mcan.c",
+          "tags": "Zephyr can can_mcan"
+        },
+        {
+          "path": "drivers/can/can_mcp2515.c",
+          "tags": "Zephyr can can_mcp2515"
+        },
+        {
+          "path": "drivers/spi/spi_nrfx_spim.c",
+          "tags": "Zephyr spi spi_nrfx_spim"
+        },
+        {
+          "path": "drivers/serial/uart_stm32.c",
+          "tags": "Zephyr serial uart_stm32"
+        },
+        {
+          "path": "drivers/flash/spi_nor.c",
+          "tags": "Zephyr flash spi_nor"
+        },
+        {
+          "path": "drivers/counter/counter_nrfx_timer.c",
+          "tags": "Zephyr counter counter_nrfx_timer"
+        },
+        {
+          "path": "drivers/watchdog/wdt_nrfx.c",
+          "tags": "Zephyr watchdog wdt_nrfx"
+        },
+        {
+          "path": "drivers/rtc/rtc_ds3231.c",
+          "tags": "Zephyr rtc rtc_ds3231"
+        },
+        {
+          "path": "drivers/adc/adc_nrfx_saadc.c",
+          "tags": "Zephyr adc adc_nrfx_saadc"
+        },
+        {
+          "path": "drivers/adc/adc_stm32.c",
+          "tags": "Zephyr adc adc_stm32"
+        },
+        {
+          "path": "drivers/display/display_ssd1306.c",
+          "tags": "Zephyr display_ssd1306"
+        },
+        {
+          "path": "drivers/display/ssd16xx.c",
+          "tags": "Zephyr ssd16xx"
+        },
+        {
+          "path": "drivers/can/can_stm32_bxcan.c",
+          "tags": "Zephyr can_stm32_bxcan"
+        },
+        {
+          "path": "drivers/can/can_stm32_fdcan.c",
+          "tags": "Zephyr can_stm32_fdcan"
+        },
+        {
+          "path": "drivers/rtc/rtc_pcf8563.c",
+          "tags": "Zephyr rtc_pcf8563"
+        },
+        {
+          "path": "drivers/gpio/gpio_gd32.c",
+          "tags": "Zephyr gpio_gd32"
+        },
+        {
+          "path": "drivers/spi/spi_gd32.c",
+          "tags": "Zephyr spi_gd32"
+        },
+        {
+          "path": "drivers/gpio/gpio_sifive.c",
+          "tags": "Zephyr gpio_sifive"
+        },
+        {
+          "path": "drivers/pwm/pwm_sifive.c",
+          "tags": "Zephyr pwm_sifive"
         }
       ]
     },
@@ -185,6 +489,34 @@
         {
           "path": "src/common/tusb_fifo.c",
           "tags": "TinyUSB USB FIFO"
+        },
+        {
+          "path": "src/class/hid/hid_device.c",
+          "tags": "TinyUSB USB hid_device"
+        },
+        {
+          "path": "src/class/msc/msc_device.c",
+          "tags": "TinyUSB USB msc_device"
+        },
+        {
+          "path": "src/class/audio/audio_device.c",
+          "tags": "TinyUSB USB audio_device"
+        },
+        {
+          "path": "src/device/usbd.c",
+          "tags": "TinyUSB USB usbd"
+        },
+        {
+          "path": "src/host/usbh.c",
+          "tags": "TinyUSB USB usbh"
+        },
+        {
+          "path": "src/class/cdc/cdc_host.c",
+          "tags": "TinyUSB USB cdc_host"
+        },
+        {
+          "path": "src/class/midi/midi_device.c",
+          "tags": "TinyUSB USB midi_device"
         }
       ]
     },
@@ -238,6 +570,1218 @@
         {
           "path": "src/timer.c",
           "tags": "RT-Thread RTOS Timer"
+        }
+      ]
+    },
+    {
+      "id": "nxpcore",
+      "repo": "nxp-mcuxpresso/mcuxsdk-core",
+      "branch": "main",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "COPYING-BSD-3",
+      "revision": "19b4cd9c4151edd6165306c82e750b06a9a4c54b",
+      "files": [
+        {
+          "path": "drivers/lpuart/fsl_lpuart.c",
+          "tags": "NXP MCUXpresso lpuart"
+        },
+        {
+          "path": "drivers/lpi2c/fsl_lpi2c.c",
+          "tags": "NXP MCUXpresso lpi2c"
+        },
+        {
+          "path": "drivers/lpspi/fsl_lpspi.c",
+          "tags": "NXP MCUXpresso lpspi"
+        },
+        {
+          "path": "drivers/flexcan/fsl_flexcan.c",
+          "tags": "NXP MCUXpresso flexcan"
+        },
+        {
+          "path": "drivers/adc16/fsl_adc16.c",
+          "tags": "NXP MCUXpresso adc16"
+        },
+        {
+          "path": "drivers/gpio/fsl_gpio.c",
+          "tags": "NXP MCUXpresso gpio"
+        },
+        {
+          "path": "drivers/pit/fsl_pit.c",
+          "tags": "NXP MCUXpresso pit"
+        },
+        {
+          "path": "drivers/sai/fsl_sai.c",
+          "tags": "NXP MCUXpresso sai"
+        }
+      ]
+    },
+    {
+      "id": "hpm",
+      "repo": "hpmicro/hpm_sdk",
+      "branch": "main",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "revision": "ccc5ec467a047f3ea85cd2fa4565e91db7135a38",
+      "files": [
+        {
+          "path": "drivers/src/hpm_uart_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK uart_drv"
+        },
+        {
+          "path": "drivers/src/hpm_can_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK can_drv"
+        },
+        {
+          "path": "drivers/src/hpm_spi_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK spi_drv"
+        },
+        {
+          "path": "drivers/src/hpm_dma_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK dma_drv"
+        },
+        {
+          "path": "drivers/src/hpm_i2c_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK i2c_drv"
+        },
+        {
+          "path": "drivers/src/hpm_adc16_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK adc16_drv"
+        },
+        {
+          "path": "drivers/src/hpm_pwm_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK pwm_drv"
+        },
+        {
+          "path": "drivers/src/hpm_gptmr_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK gptmr_drv"
+        },
+        {
+          "path": "drivers/src/hpm_gpio_drv.c",
+          "tags": "HPMicro RISC-V HPM SDK gpio_drv"
+        }
+      ]
+    },
+    {
+      "id": "bouffalo",
+      "repo": "bouffalolab/bouffalo_sdk",
+      "branch": "master",
+      "host": "github",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "revision": "c789267800a3bf9dd4a5d1514791a9a9562c002b",
+      "files": [
+        {
+          "path": "drivers/lhal/src/bflb_uart.c",
+          "tags": "Bouffalo BL616 RISC-V uart"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_gpio.c",
+          "tags": "Bouffalo BL616 RISC-V gpio"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_spi.c",
+          "tags": "Bouffalo BL616 RISC-V spi"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_i2c.c",
+          "tags": "Bouffalo BL616 RISC-V i2c"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_timer.c",
+          "tags": "Bouffalo BL616 RISC-V timer"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_pwm_v2.c",
+          "tags": "Bouffalo BL616 RISC-V pwm_v2"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_adc.c",
+          "tags": "Bouffalo BL616 RISC-V adc"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_dma.c",
+          "tags": "Bouffalo BL616 RISC-V dma"
+        },
+        {
+          "path": "drivers/lhal/src/bflb_dac.c",
+          "tags": "Bouffalo BL616 RISC-V dac"
+        }
+      ]
+    },
+    {
+      "id": "libdriver-adc",
+      "repo": "libdriver/ads1115",
+      "branch": "main",
+      "host": "github",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "revision": "8474eeb1d69666283e4e0bacaad196c5ffd5ad2f",
+      "files": [
+        {
+          "path": "src/driver_ads1115.c",
+          "tags": "ADS1115 ADC I2C driver_ads1115"
+        }
+      ]
+    },
+    {
+      "id": "libdriver-at24",
+      "repo": "libdriver/at24cxx",
+      "branch": "main",
+      "host": "github",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "revision": "aa2a2a39375b7e936bc7081526df00bbd66da28e",
+      "files": [
+        {
+          "path": "src/driver_at24cxx.c",
+          "tags": "AT24Cxx EEPROM I2C driver_at24cxx"
+        }
+      ]
+    },
+    {
+      "id": "libdriver-dht",
+      "repo": "libdriver/dht11",
+      "branch": "main",
+      "host": "github",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "revision": "4e68f7c7d31e871413ed4aa4c2f42748193a061f",
+      "files": [
+        {
+          "path": "src/driver_dht11.c",
+          "tags": "DHT11 humidity temperature OneWire driver_dht11"
+        }
+      ]
+    },
+    {
+      "id": "libdriver-w25",
+      "repo": "libdriver/w25qxx",
+      "branch": "main",
+      "host": "github",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "revision": "3038ace3b0fa582f775c0ccf09f9a3a37c383593",
+      "files": [
+        {
+          "path": "src/driver_w25qxx.c",
+          "tags": "W25QXX SPI NOR Flash driver_w25qxx"
+        }
+      ]
+    },
+    {
+      "id": "stm32g4",
+      "repo": "STMicroelectronics/stm32g4xx-hal-driver",
+      "branch": "master",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE.md",
+      "revision": "a6001282dfacfff57e9710250f15e4333b578865",
+      "files": [
+        {
+          "path": "Src/stm32g4xx_hal_fdcan.c",
+          "tags": "STM32G4 HAL FDCAN"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_opamp.c",
+          "tags": "STM32G4 HAL OPAMP"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_comp.c",
+          "tags": "STM32G4 HAL COMP"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_hrtim.c",
+          "tags": "STM32G4 HAL HRTIM"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_cordic.c",
+          "tags": "STM32G4 HAL CORDIC"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_fmac.c",
+          "tags": "STM32G4 HAL FMAC"
+        },
+        {
+          "path": "Src/stm32g4xx_hal_adc_ex.c",
+          "tags": "STM32G4 HAL ADC_EX"
+        }
+      ]
+    },
+    {
+      "id": "rtthread-gh",
+      "repo": "RT-Thread/rt-thread",
+      "branch": "master",
+      "host": "github",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "revision": "cfb22972719c9ef1509d57c73d8789ec7ff8317d",
+      "files": [
+        {
+          "path": "src/ipc.c",
+          "tags": "RT-Thread RTOS ipc"
+        },
+        {
+          "path": "src/thread.c",
+          "tags": "RT-Thread RTOS thread"
+        },
+        {
+          "path": "src/scheduler_up.c",
+          "tags": "RT-Thread RTOS scheduler_up"
+        },
+        {
+          "path": "src/kservice.c",
+          "tags": "RT-Thread RTOS kservice"
+        },
+        {
+          "path": "src/mempool.c",
+          "tags": "RT-Thread RTOS mempool"
+        },
+        {
+          "path": "src/object.c",
+          "tags": "RT-Thread RTOS object"
+        },
+        {
+          "path": "src/idle.c",
+          "tags": "RT-Thread RTOS idle"
+        },
+        {
+          "path": "src/irq.c",
+          "tags": "RT-Thread RTOS irq"
+        },
+        {
+          "path": "src/clock.c",
+          "tags": "RT-Thread RTOS clock"
+        }
+      ]
+    },
+    {
+      "id": "lvgl",
+      "repo": "lvgl/lvgl",
+      "branch": "master",
+      "host": "github",
+      "license": "MIT",
+      "license_path": "LICENCE.txt",
+      "revision": "1493ea06acde9550085040e0daa13ab86b19cc96",
+      "files": [
+        {
+          "path": "src/widgets/button/lv_button.c",
+          "tags": "LVGL UI lv_button"
+        },
+        {
+          "path": "src/widgets/label/lv_label.c",
+          "tags": "LVGL UI lv_label"
+        },
+        {
+          "path": "src/widgets/slider/lv_slider.c",
+          "tags": "LVGL UI lv_slider"
+        },
+        {
+          "path": "src/widgets/chart/lv_chart.c",
+          "tags": "LVGL UI lv_chart"
+        },
+        {
+          "path": "src/misc/lv_timer.c",
+          "tags": "LVGL UI lv_timer"
+        },
+        {
+          "path": "src/misc/lv_anim.c",
+          "tags": "LVGL UI lv_anim"
+        },
+        {
+          "path": "src/misc/lv_text.c",
+          "tags": "LVGL UI lv_text"
+        },
+        {
+          "path": "src/core/lv_obj_event.c",
+          "tags": "LVGL UI lv_obj_event"
+        },
+        {
+          "path": "src/core/lv_group.c",
+          "tags": "LVGL UI lv_group"
+        },
+        {
+          "path": "src/indev/lv_indev.c",
+          "tags": "LVGL UI lv_indev"
+        },
+        {
+          "path": "src/display/lv_display.c",
+          "tags": "LVGL UI lv_display"
+        }
+      ]
+    },
+    {
+      "id": "cmsisdsp",
+      "repo": "ARM-software/CMSIS-DSP",
+      "branch": "main",
+      "host": "github",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "revision": "6c27d38bd524ad829e20b2f95d6e792bea6b9b52",
+      "files": [
+        {
+          "path": "Source/FilteringFunctions/arm_fir_f32.c",
+          "tags": "ARM CMSIS DSP arm_fir_f32"
+        },
+        {
+          "path": "Source/FilteringFunctions/arm_biquad_cascade_df1_f32.c",
+          "tags": "ARM CMSIS DSP arm_biquad_cascade_df1_f32"
+        },
+        {
+          "path": "Source/FilteringFunctions/arm_fir_q15.c",
+          "tags": "ARM CMSIS DSP arm_fir_q15"
+        },
+        {
+          "path": "Source/ControllerFunctions/arm_pid_init_f32.c",
+          "tags": "ARM CMSIS DSP arm_pid_init_f32"
+        },
+        {
+          "path": "Source/StatisticsFunctions/arm_rms_f32.c",
+          "tags": "ARM CMSIS DSP arm_rms_f32"
+        },
+        {
+          "path": "Source/StatisticsFunctions/arm_mean_f32.c",
+          "tags": "ARM CMSIS DSP arm_mean_f32"
+        },
+        {
+          "path": "Source/TransformFunctions/arm_rfft_fast_f32.c",
+          "tags": "ARM CMSIS DSP arm_rfft_fast_f32"
+        },
+        {
+          "path": "Source/BasicMathFunctions/arm_dot_prod_f32.c",
+          "tags": "ARM CMSIS DSP arm_dot_prod_f32"
+        }
+      ]
+    },
+    {
+      "id": "cmsisnn",
+      "repo": "ARM-software/CMSIS-NN",
+      "branch": "main",
+      "host": "github",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "revision": "b1d810a95f9054bc79d17cdce832d0ecd3b84e3e",
+      "files": [
+        {
+          "path": "Source/ConvolutionFunctions/arm_depthwise_conv_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_depthwise_conv_s8"
+        },
+        {
+          "path": "Source/PoolingFunctions/arm_max_pool_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_max_pool_s8"
+        },
+        {
+          "path": "Source/PoolingFunctions/arm_avgpool_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_avgpool_s8"
+        },
+        {
+          "path": "Source/SoftmaxFunctions/arm_softmax_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_softmax_s8"
+        },
+        {
+          "path": "Source/FullyConnectedFunctions/arm_fully_connected_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_fully_connected_s8"
+        },
+        {
+          "path": "Source/ActivationFunctions/arm_relu_q7.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_relu_q7"
+        },
+        {
+          "path": "Source/BasicMathFunctions/arm_elementwise_add_s8.c",
+          "tags": "ARM CMSIS NN Neural edge AI arm_elementwise_add_s8"
+        }
+      ]
+    },
+    {
+      "id": "rtx",
+      "repo": "ARM-software/CMSIS-RTX",
+      "branch": "main",
+      "host": "github",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "revision": "6c594f94742e22df44f4896d77c7a496d2a9c3a5",
+      "files": [
+        {
+          "path": "Source/rtx_evflags.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_evflags"
+        },
+        {
+          "path": "Source/rtx_memory.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_memory"
+        },
+        {
+          "path": "Source/rtx_mempool.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_mempool"
+        },
+        {
+          "path": "Source/rtx_msgqueue.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_msgqueue"
+        },
+        {
+          "path": "Source/rtx_mutex.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_mutex"
+        },
+        {
+          "path": "Source/rtx_semaphore.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_semaphore"
+        },
+        {
+          "path": "Source/rtx_thread.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_thread"
+        },
+        {
+          "path": "Source/rtx_timer.c",
+          "tags": "ARM CMSIS RTOS RTX rtx_timer"
+        }
+      ]
+    },
+    {
+      "id": "u8g2",
+      "repo": "olikraus/u8g2",
+      "branch": "master",
+      "host": "github",
+      "license": "BSD-2-Clause",
+      "license_path": "@self",
+      "revision": "761f68c0858aa370b4361d81ab8c4c452e76582e",
+      "files": [
+        {
+          "path": "csrc/u8g2_buffer.c",
+          "tags": "U8g2 OLED graphics u8g2_buffer"
+        },
+        {
+          "path": "csrc/u8g2_box.c",
+          "tags": "U8g2 OLED graphics u8g2_box"
+        },
+        {
+          "path": "csrc/u8g2_font.c",
+          "tags": "U8g2 OLED graphics u8g2_font"
+        },
+        {
+          "path": "csrc/u8g2_line.c",
+          "tags": "U8g2 OLED graphics u8g2_line"
+        },
+        {
+          "path": "csrc/u8g2_circle.c",
+          "tags": "U8g2 OLED graphics u8g2_circle"
+        },
+        {
+          "path": "csrc/u8x8_byte.c",
+          "tags": "U8g2 OLED graphics u8x8_byte"
+        },
+        {
+          "path": "csrc/u8x8_d_ssd1306_128x64_noname.c",
+          "tags": "U8g2 OLED graphics u8x8_d_ssd1306_128x64_noname"
+        },
+        {
+          "path": "csrc/u8x8_d_sh1107.c",
+          "tags": "U8g2 OLED graphics u8x8_d_sh1107"
+        }
+      ]
+    },
+    {
+      "id": "pmrpico",
+      "host": "github",
+      "repo": "pimoroni/pimoroni-pico",
+      "branch": "main",
+      "revision": "536ba404f6f576cd177ffbda295e01af839d9e7a",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "libraries/pico_unicorn/pico_unicorn.cpp",
+          "tags": "Pimoroni Pico Unicorn RP2040 LED matrix"
+        },
+        {
+          "path": "libraries/pico_scroll/pico_scroll.cpp",
+          "tags": "Pimoroni Pico Scroll RP2040 LED Display"
+        },
+        {
+          "path": "drivers/motor/motor.cpp",
+          "tags": "Pimoroni RP2040 Motor PWM"
+        },
+        {
+          "path": "drivers/encoder/encoder.cpp",
+          "tags": "Pimoroni RP2040 rotary encoder"
+        },
+        {
+          "path": "libraries/badger2040/badger2040.cpp",
+          "tags": "Pimoroni Badger 2040 RP2040 epaper e-ink Display"
+        },
+        {
+          "path": "libraries/galactic_unicorn/galactic_unicorn.cpp",
+          "tags": "Pimoroni Galactic Unicorn RP2040 LED matrix audio"
+        },
+        {
+          "path": "libraries/inky_frame/inky_frame.cpp",
+          "tags": "Pimoroni Inky Frame RP2040 epaper e-ink Display"
+        }
+      ]
+    },
+    {
+      "id": "espbsp",
+      "host": "github",
+      "repo": "espressif/esp-bsp",
+      "branch": "master",
+      "revision": "850ee485e9b03c32bc2a2bbc433dbfe98c132a6d",
+      "license": "Apache-2.0",
+      "license_path": "bsp/esp-box-3/LICENSE",
+      "files": [
+        {
+          "path": "bsp/esp-box-3/esp-box-3.c",
+          "tags": "ESP32-S3 Espressif ESP-BOX-3 BSP LCD Audio"
+        }
+      ]
+    },
+    {
+      "id": "m5core2",
+      "host": "github",
+      "repo": "m5stack/M5Core2",
+      "branch": "master",
+      "revision": "67099371d136a8241859d1c4216d6d595ea45054",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/M5Core2.cpp",
+          "tags": "M5Stack Core2 ESP32 board BSP"
+        },
+        {
+          "path": "src/AXP192.cpp",
+          "tags": "M5Stack Core2 ESP32 AXP192 PMIC"
+        },
+        {
+          "path": "src/RTC.cpp",
+          "tags": "M5Stack Core2 ESP32 RTC"
+        },
+        {
+          "path": "src/utility/MPU6886.cpp",
+          "tags": "M5Stack Core2 ESP32 MPU6886 IMU"
+        }
+      ]
+    },
+    {
+      "id": "pololuzumo",
+      "host": "github",
+      "repo": "pololu/zumo-32u4-arduino-library",
+      "branch": "master",
+      "revision": "f4dfe054e23176ba445748b4b91f463701e7eb76",
+      "license": "MIT",
+      "license_path": "LICENSE.txt",
+      "files": [
+        {
+          "path": "src/Zumo32U4Motors.cpp",
+          "tags": "Pololu Zumo 32U4 AVR robot motor PWM"
+        },
+        {
+          "path": "src/Zumo32U4Encoders.cpp",
+          "tags": "Pololu Zumo 32U4 AVR robot encoder"
+        },
+        {
+          "path": "src/Zumo32U4ProximitySensors.cpp",
+          "tags": "Pololu Zumo 32U4 AVR robot proximity IR"
+        },
+        {
+          "path": "src/Zumo32U4IMU.cpp",
+          "tags": "Pololu Zumo 32U4 AVR robot IMU"
+        },
+        {
+          "path": "src/Zumo32U4IRPulses.cpp",
+          "tags": "Pololu Zumo 32U4 AVR robot IR pulse"
+        }
+      ]
+    },
+    {
+      "id": "pololu3pi",
+      "host": "github",
+      "repo": "pololu/pololu-3pi-plus-32u4-arduino-library",
+      "branch": "master",
+      "revision": "f178eca84ec75782729539372e06b993f7aa6215",
+      "license": "MIT",
+      "license_path": "LICENSE.txt",
+      "files": [
+        {
+          "path": "src/Pololu3piPlus32U4BumpSensors.cpp",
+          "tags": "Pololu 3pi+ AVR robot bump sensor GPIO"
+        }
+      ]
+    },
+    {
+      "id": "codalmb",
+      "host": "github",
+      "repo": "lancaster-university/codal-microbit-v2",
+      "branch": "master",
+      "revision": "c849b8688144b44afe82406a21bbf5a374626249",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "source/MicroBitPowerManager.cpp",
+          "tags": "BBC microbit V2 nRF52833 power management"
+        }
+      ]
+    },
+    {
+      "id": "adawing",
+      "host": "github",
+      "repo": "adafruit/Adafruit_Motor_Shield_V2_Library",
+      "branch": "master",
+      "revision": "2f5e7720ade0cfe4d5afa3c99ff6b01b2c1928c3",
+      "license": "BSD-3-Clause",
+      "license_path": "license.txt",
+      "files": [
+        {
+          "path": "Adafruit_MotorShield.cpp",
+          "tags": "Adafruit motor shield V2 stepper motor PWM I2C"
+        }
+      ]
+    },
+    {
+      "id": "coremqtt",
+      "host": "github",
+      "repo": "FreeRTOS/coreMQTT",
+      "branch": "main",
+      "revision": "1d2a3eac563466663454ccabd15facb2ec29ebb8",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "source/core_mqtt.c",
+          "tags": "FreeRTOS MQTT client IoT protocol"
+        },
+        {
+          "path": "source/core_mqtt_serializer.c",
+          "tags": "FreeRTOS MQTT client IoT protocol"
+        },
+        {
+          "path": "source/core_mqtt_state.c",
+          "tags": "FreeRTOS MQTT client IoT protocol"
+        }
+      ]
+    },
+    {
+      "id": "corejson",
+      "host": "github",
+      "repo": "FreeRTOS/coreJSON",
+      "branch": "main",
+      "revision": "cffa492da18c890181d64462f8af63992a69d3b0",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "source/core_json.c",
+          "tags": "FreeRTOS JSON parser"
+        }
+      ]
+    },
+    {
+      "id": "corehttp",
+      "host": "github",
+      "repo": "FreeRTOS/coreHTTP",
+      "branch": "main",
+      "revision": "9cf8c78a17721193795d77de6f006162132a8991",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "source/core_http_client.c",
+          "tags": "FreeRTOS HTTP client IoT protocol"
+        }
+      ]
+    },
+    {
+      "id": "flashdb",
+      "host": "github",
+      "repo": "armink/FlashDB",
+      "branch": "master",
+      "revision": "6c722f169f27f99f96670ee00c27b2f59b1505e2",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/fdb.c",
+          "tags": "FlashDB Flash database storage KV timeseries"
+        },
+        {
+          "path": "src/fdb_kvdb.c",
+          "tags": "FlashDB Flash database storage KV timeseries"
+        },
+        {
+          "path": "src/fdb_tsdb.c",
+          "tags": "FlashDB Flash database storage KV timeseries"
+        },
+        {
+          "path": "src/fdb_utils.c",
+          "tags": "FlashDB Flash database storage KV timeseries"
+        }
+      ]
+    },
+    {
+      "id": "tinycbor",
+      "host": "github",
+      "repo": "intel/tinycbor",
+      "branch": "main",
+      "revision": "56d325f6ed8f40d2ef136afcdf9183510a524549",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/cborencoder.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborencoder_close_container_checked.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborencoder_float.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborparser.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborparser_dup_string.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborparser_float.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborpretty.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        },
+        {
+          "path": "src/cborvalidation.c",
+          "tags": "TinyCBOR CBOR serialization parser"
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "host": "github",
+      "repo": "funbiscuit/embedded-cli",
+      "branch": "master",
+      "revision": "8e796cbf2263f055d43b6ad99b9ddc8feece4cfd",
+      "license": "MIT",
+      "license_path": "LICENSE.txt",
+      "files": [
+        {
+          "path": "lib/src/embedded_cli.c",
+          "tags": "Embedded CLI command line UART console"
+        }
+      ]
+    },
+    {
+      "id": "lwrb",
+      "host": "github",
+      "repo": "MaJerle/lwrb",
+      "branch": "develop",
+      "revision": "d962f5199329971ee36fbd97a50ec68817ed172c",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lwrb/src/lwrb/lwrb.c",
+          "tags": "LwRB ring buffer FIFO"
+        },
+        {
+          "path": "lwrb/src/lwrb/lwrb_ex.c",
+          "tags": "LwRB ring buffer FIFO"
+        }
+      ]
+    },
+    {
+      "id": "lwgps",
+      "host": "github",
+      "repo": "MaJerle/lwgps",
+      "branch": "develop",
+      "revision": "38c35263f2079d7700f4a2b437aa118fbd9c5066",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lwgps/src/lwgps/lwgps.c",
+          "tags": "GPS GNSS NMEA parser"
+        }
+      ]
+    },
+    {
+      "id": "nanomodbus",
+      "host": "github",
+      "repo": "debevv/nanoMODBUS",
+      "branch": "master",
+      "revision": "1432a05d2aa4575d31933faad292705bac228dfb",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "nanomodbus.c",
+          "tags": "Modbus RTU TCP RS485 protocol"
+        }
+      ]
+    },
+    {
+      "id": "canard",
+      "host": "github",
+      "repo": "OpenCyphal/libcanard",
+      "branch": "master",
+      "revision": "f82291298ef19cf2ae1abee75007a5d8fae83801",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "libcanard/canard.c",
+          "tags": "CAN bus Cyphal protocol"
+        }
+      ]
+    },
+    {
+      "id": "cjson",
+      "host": "github",
+      "repo": "DaveGamble/cJSON",
+      "branch": "master",
+      "revision": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "cJSON.c",
+          "tags": "JSON parser serialization"
+        },
+        {
+          "path": "cJSON_Utils.c",
+          "tags": "JSON parser serialization"
+        }
+      ]
+    },
+    {
+      "id": "v_uart",
+      "host": "github",
+      "repo": "alexforencich/verilog-uart",
+      "branch": "master",
+      "revision": "1b867e53af738e4a8bc7c839ca2f1c07f40382dc",
+      "license": "MIT",
+      "license_path": "COPYING",
+      "files": [
+        {
+          "path": "rtl/uart.v",
+          "tags": "FPGA RTL Verilog UART serial transceiver"
+        },
+        {
+          "path": "rtl/uart_rx.v",
+          "tags": "FPGA RTL Verilog UART serial RX receiver"
+        },
+        {
+          "path": "rtl/uart_tx.v",
+          "tags": "FPGA RTL Verilog UART serial TX transmitter"
+        }
+      ]
+    },
+    {
+      "id": "v_i2c",
+      "host": "github",
+      "repo": "alexforencich/verilog-i2c",
+      "branch": "master",
+      "revision": "a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+      "license": "MIT",
+      "license_path": "COPYING",
+      "files": [
+        {
+          "path": "rtl/i2c_single_reg.v",
+          "tags": "FPGA RTL Verilog I2C single register"
+        }
+      ]
+    },
+    {
+      "id": "v_axis",
+      "host": "github",
+      "repo": "alexforencich/verilog-axis",
+      "branch": "master",
+      "revision": "48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+      "license": "MIT",
+      "license_path": "COPYING",
+      "files": [
+        {
+          "path": "rtl/axis_register.v",
+          "tags": "FPGA RTL Verilog AXI Stream register"
+        },
+        {
+          "path": "rtl/axis_adapter.v",
+          "tags": "FPGA RTL Verilog AXI Stream width adapter"
+        },
+        {
+          "path": "rtl/axis_broadcast.v",
+          "tags": "FPGA RTL Verilog AXI Stream broadcast"
+        },
+        {
+          "path": "rtl/axis_pipeline_register.v",
+          "tags": "FPGA RTL Verilog AXI Stream pipeline register"
+        },
+        {
+          "path": "rtl/axis_rate_limit.v",
+          "tags": "FPGA RTL Verilog AXI Stream rate limit"
+        },
+        {
+          "path": "rtl/priority_encoder.v",
+          "tags": "FPGA RTL Verilog priority encoder"
+        },
+        {
+          "path": "rtl/arbiter.v",
+          "tags": "FPGA RTL Verilog arbiter round robin"
+        }
+      ]
+    },
+    {
+      "id": "v_axi",
+      "host": "github",
+      "repo": "alexforencich/verilog-axi",
+      "branch": "master",
+      "revision": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+      "license": "MIT",
+      "license_path": "COPYING",
+      "files": [
+        {
+          "path": "rtl/axil_ram.v",
+          "tags": "FPGA RTL Verilog AXI Lite RAM"
+        },
+        {
+          "path": "rtl/axi_fifo.v",
+          "tags": "FPGA RTL Verilog AXI FIFO"
+        },
+        {
+          "path": "rtl/axil_adapter.v",
+          "tags": "FPGA RTL Verilog AXI Lite width adapter"
+        }
+      ]
+    },
+    {
+      "id": "projf",
+      "host": "github",
+      "repo": "projf/projf-explore",
+      "branch": "main",
+      "revision": "dd212c2e5e0e0d8bdcf93ba077630dbfd49ae708",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lib/clock/xd.sv",
+          "tags": "FPGA RTL SystemVerilog CDC clock domain crossing pulse"
+        },
+        {
+          "path": "lib/essential/debounce.sv",
+          "tags": "FPGA RTL SystemVerilog button debounce"
+        },
+        {
+          "path": "lib/display/display_480p.sv",
+          "tags": "FPGA RTL SystemVerilog display timing VGA 480p"
+        },
+        {
+          "path": "lib/memory/bram_sdp.sv",
+          "tags": "FPGA RTL SystemVerilog BRAM memory simple dual port"
+        },
+        {
+          "path": "lib/memory/rom_sync.sv",
+          "tags": "FPGA RTL SystemVerilog synchronous ROM memory"
+        },
+        {
+          "path": "lib/memory/rom_async.sv",
+          "tags": "FPGA RTL SystemVerilog asynchronous ROM memory"
+        },
+        {
+          "path": "lib/uart/uart_rx.sv",
+          "tags": "FPGA RTL SystemVerilog UART receiver RX"
+        },
+        {
+          "path": "lib/uart/uart_tx.sv",
+          "tags": "FPGA RTL SystemVerilog UART transmitter TX"
+        },
+        {
+          "path": "lib/graphics/draw_line.sv",
+          "tags": "FPGA RTL SystemVerilog display graphics line"
+        }
+      ]
+    },
+    {
+      "repo": "boschsensortec/BMP3_SensorAPI",
+      "branch": "master",
+      "revision": "db4cf8e4140c593b8c3d85f8c6c07335c7ffa9dc",
+      "id": "bmp3",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bmp3.c",
+          "tags": "Bosch BMP3 BMP388 BMP390 Pressure Temperature I2C SPI FIFO 气压计"
+        }
+      ]
+    },
+    {
+      "repo": "boschsensortec/BME68x_SensorAPI",
+      "branch": "master",
+      "revision": "80ea120a8b8ac987d7d79eb68a9ed796736be845",
+      "id": "bme68x",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bme68x.c",
+          "tags": "Bosch BME68x BME680 BME688 Pressure Temperature Humidity Gas SPI 气体 温湿度"
+        }
+      ]
+    },
+    {
+      "repo": "boschsensortec/BMI270_SensorAPI",
+      "branch": "master",
+      "revision": "41129fcfe39c583ee5462d79195741945d51c1fe",
+      "id": "bmi270",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bmi2.c",
+          "tags": "Bosch BMI270 BMI2 IMU Accelerometer Gyroscope FIFO I2C SPI 加速度计 陀螺仪"
+        },
+        {
+          "path": "bmi270.c",
+          "tags": "Bosch BMI270 IMU Accelerometer Gyroscope FIFO SPI 加速度计 陀螺仪"
+        },
+        {
+          "path": "bmi2_ois.c",
+          "tags": "Bosch BMI270 BMI2 OIS IMU SPI 光学防抖"
+        }
+      ]
+    },
+    {
+      "repo": "boschsensortec/BMA400_SensorAPI",
+      "branch": "master",
+      "revision": "7d2a223fa5a4080292367c8056bfe1faece96da0",
+      "id": "bma400",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bma400.c",
+          "tags": "Bosch BMA400 Accelerometer FIFO I2C SPI 加速度计"
+        }
+      ]
+    },
+    {
+      "repo": "boschsensortec/BMM350_SensorAPI",
+      "branch": "main",
+      "revision": "3daf377ccaf589319c0d41af192105e9275987a2",
+      "id": "bmm350",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bmm350.c",
+          "tags": "Bosch BMM350 Magnetometer Compass I2C 磁力计"
+        },
+        {
+          "path": "bmm350_oor.c",
+          "tags": "Bosch BMM350 Magnetometer Compass OOR selftest 磁力计 自检"
+        }
+      ]
+    },
+    {
+      "repo": "Sensirion/embedded-sht",
+      "branch": "master",
+      "revision": "94967774f25985bf65356bad3689fec4e8fef2b8",
+      "id": "sht",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "sht3x/sht3x.c",
+          "tags": "Sensirion SHT3x Humidity Temperature I2C 温湿度"
+        },
+        {
+          "path": "sht4x/sht4x.c",
+          "tags": "Sensirion SHT4x Humidity Temperature I2C 温湿度"
+        }
+      ]
+    },
+    {
+      "repo": "Sensirion/embedded-i2c-sht4x",
+      "branch": "master",
+      "revision": "1b6d7148a704618ff5fdedf3b13247f5cdc3f5e5",
+      "id": "sensirion-common",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "sensirion_common.c",
+          "tags": "Sensirion sensor bytes conversion uint16 uint32 float 字节转换"
+        }
+      ]
+    },
+    {
+      "repo": "STMicroelectronics/lsm6dso-pid",
+      "branch": "master",
+      "revision": "b45daae59111e8856544e7d2b832ad684e3d799e",
+      "id": "lsm6dso",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lsm6dso_reg.c",
+          "tags": "ST MEMS LSM6DSO IMU Accelerometer Gyroscope FIFO I2C I3C SPI 加速度计 陀螺仪"
+        }
+      ]
+    },
+    {
+      "repo": "STMicroelectronics/lis2dh12-pid",
+      "branch": "master",
+      "revision": "d14ac918b589406dbd0767ac49367a35989e10ec",
+      "id": "lis2dh12",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lis2dh12_reg.c",
+          "tags": "ST MEMS LIS2DH12 Accelerometer FIFO SPI 加速度计"
+        }
+      ]
+    },
+    {
+      "repo": "STMicroelectronics/lps22hh-pid",
+      "branch": "master",
+      "revision": "e919ee158e3f1a4318fb65b6748325e43388f074",
+      "id": "lps22hh",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "lps22hh_reg.c",
+          "tags": "ST MEMS LPS22HH Pressure Temperature FIFO I2C I3C SPI 气压计"
+        }
+      ]
+    },
+    {
+      "repo": "STMicroelectronics/iis2mdc-pid",
+      "branch": "master",
+      "revision": "5d678263c76087d55caaccced4ec28d39fc5adb9",
+      "id": "iis2mdc",
+      "host": "github",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "iis2mdc_reg.c",
+          "tags": "ST MEMS IIS2MDC Magnetometer Compass I2C 磁力计"
         }
       ]
     }

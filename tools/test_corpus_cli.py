@@ -112,6 +112,16 @@ class CorpusCliTests(unittest.TestCase):
         self.assertEqual(len(other), 3)
         self.assertEqual(len({json.loads(x)["fingerprint"] for x in limited + other}), 5)
 
+    def test_mirror_shares_quota_and_files_rotate(self):
+        data = {}
+        for i, (repo, path) in enumerate([("Team-A/Board", "a.c"), ("Team-A/Board", "a.c"),
+                                          ("TeamA/board", "b.c"), ("TeamA/board", "b.c")]):
+            data[i] = dict(repo=repo, path=path, fingerprint=str(i))
+        batch = list(corpus.candidates(data, 2))
+        self.assertEqual([x["fingerprint"] for x in batch], ["0", "2"])
+        other = list(corpus.candidates(data, 2, exclude=["0"]))
+        self.assertEqual([x["fingerprint"] for x in other], ["1", "2"])
+
     def test_review_required_for_entire_export(self):
         reviews, output = self.root / "reviews.jsonl", self.root / "dataset.jsonl"
         self.invoke("candidates", "--per-repo", "1", "-o", reviews)

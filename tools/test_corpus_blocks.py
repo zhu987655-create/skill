@@ -95,6 +95,36 @@ void finished(void) {}
         self.assertEqual([r["name"] for r in extract_blocks(text, "a.c")],
                          ["enabled", "fallback", "finished"])
 
+    def test_repeated_condition_around_paired_braces(self):
+        text = """void start(void) {
+#if defined(PORT_B) && defined(PORT_C)
+    if (ready()) {
+#endif
+        if (idle()) { enable(); }
+#if defined(PORT_B) && defined(PORT_C)
+    }
+#endif
+}
+void next(void) {}
+"""
+        first, tail = extract_blocks(text, "switch.c")
+        self.assertEqual((first["name"], first["start"], first["end"]), ("start", 1, 9))
+        self.assertEqual(first["code"], text.split("\nvoid next")[0])
+        self.assertEqual(tail["name"], "next")
+
+    def test_repeated_condition_rejects_ambiguous_pairs(self):
+        for guard, middle in (("defined(Y)", "run();"), ("defined(X)", "#undef X"),
+                              ("defined(X)", "#define X 1"), ("defined(X)", "#include <x.h>")):
+            text = ("void ambiguous(void) {\n#if defined(X)\nif (ok) {\n#endif\n"
+                    + middle + "\n#if " + guard + "\n}\n#endif\n}\nvoid after(void) {}")
+            with self.subTest(guard=guard, middle=middle):
+                self.assertEqual([b["name"] for b in extract_blocks(text, "a.c")], ["after"])
+        prefix = "void broken(void) {\n#if defined(X)\n{\n#endif\n"
+        for tail in ("run();", "run();\n#if defined(X)\n}\n}", "run();\n#if defined(X)\n}\n#endif\n",
+                     "if (ok) {\n#if defined(X)\n}\n#endif\n}"):
+            with self.subTest(tail=tail):
+                self.assertEqual(extract_blocks(prefix + tail, "broken.c"), [])
+
     def test_single_name_in_section_macro(self):
         text = "int RAM_SECTION(copy_bytes)(void *dst, unsigned n) {return n;}"
         item, = extract_blocks(text, "section.c")

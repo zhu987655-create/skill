@@ -52,6 +52,11 @@ def _sample(row, records):
     }
 
 
+def source_family(repo):
+    """跨平台镜像的组织名可能仅相差连字符或下划线，保守分组。"""
+    return re.sub(r"[-_.]", "", repo.casefold().removesuffix(".git"))
+
+
 def validate_reviews(rows: list[dict], records: dict[str, dict]) -> list[dict]:
     """按仓库划分集合，拒绝重复代码及问题。验证字段一致性，不能替代人的授权判断。"""
     if not rows:
@@ -60,8 +65,7 @@ def validate_reviews(rows: list[dict], records: dict[str, dict]) -> list[dict]:
     for line, row in enumerate(rows, 1):
         try:
             item = _sample(row, records)
-            # 同名跨平台镜像保守视作同一来源。
-            repo = item["source"]["repo"].casefold().removesuffix(".git")
+            repo = source_family(item["source"]["repo"])
             if groups.setdefault(repo, row["split"]) != row["split"]:
                 raise ValueError("同一仓库不能跨集合")
             if row["fingerprint"] in fingerprints:

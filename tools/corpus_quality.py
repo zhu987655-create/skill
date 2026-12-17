@@ -10,6 +10,12 @@ _TERMS = {
         "the software without restriction", "the above copyright notice",
         "copies or substantial portions", "software is provided", "as is",
     ),
+    "BSD-2-Clause": (
+        "redistribution and use in source and binary forms", "with or without modification",
+        "redistributions of source code must retain", "redistributions in binary form must reproduce",
+        "provided by the copyright holders and contributors", "as is", "implied warranties",
+        "loss of use", "business interruption", "possibility of such damage",
+    ),
     "BSD-3-Clause": (
         "redistribution and use in source and binary forms", "with or without modification",
         "redistributions of source code must retain", "redistributions in binary form must reproduce",
@@ -26,7 +32,7 @@ _CONFLICT = re.compile(
     r"\b(?:confidential|proprietary|non[ -]?commercial|[AL]?GPL(?:v?[23])?|"
     r"(?:unauthorized |any )?(?:copying|redistribution) (?:is )?(?:strictly )?prohibited|"
     r"(?:GNU |Lesser |Affero )*General Public License|Mozilla Public License|"
-    r"BSD-[24]-Clause|NOASSERTION|no (?:ai|machine learning) training)\b|"
+    r"BSD-4-Clause|NOASSERTION|no (?:ai|machine learning) training)\b|"
     r"禁止(?:转载|分发|商用|用于训练)|保密资料", re.I,
 )
 _GENERATED = re.compile(
@@ -73,9 +79,17 @@ def _evidence(text, expected, *, source=False):
         raise ValueError("出现其他许可或限制性声明")
     hints = {
         "MIT": ("permission is hereby granted, free of charge", "mit license"),
-        "BSD-3-Clause": ("redistribution and use in source and binary forms", "bsd-3-clause"),
+        "BSD-2-Clause": ("bsd-2-clause", "bsd 2-clause"),
+        "BSD-3-Clause": ("bsd-3-clause", "bsd 3-clause"),
         "Apache-2.0": ("apache license", "apache-2.0"),
     }
+    is_bsd = "redistribution and use in source and binary forms" in normalized
+    if is_bsd and not expected.startswith("BSD-"):
+        raise ValueError("文件头与来源许可可能冲突")
+    if expected == "BSD-2-Clause" and any(term in normalized for term in (
+            "neither the name", "endorse or promote", "all advertising materials",
+            "may not be used to endorse", "additional conditions")):
+        raise ValueError("出现两条款以外的 BSD 限制")
     if any(name != expected and any(s in normalized for s in terms)
            for name, terms in hints.items()):
         raise ValueError("文件头与来源许可可能冲突")
@@ -83,6 +97,8 @@ def _evidence(text, expected, *, source=False):
         # 源文件自身提供许可时，只接受实际代码之前的注释，避免把正文中的字符串当成许可。
         header = re.match(r"\s*(?:(?:/\*[\s\S]*?\*/|//[^\n]*)\s*)*", text)[0]
         normalized = " ".join(re.sub(r"(?m)^[ \t*/#>-]+", "", header).lower().split())
+    if expected == "BSD-3-Clause" and is_bsd and "neither the name" not in normalized:
+        raise ValueError("无法确认 BSD 三条款声明")
     return all(term in normalized for term in _TERMS[expected])
 
 

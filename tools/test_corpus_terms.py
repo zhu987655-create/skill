@@ -36,6 +36,11 @@ class CorpusTermsTests(unittest.TestCase):
         self.assertNotIn("rtl", index_terms("/* UART module */ void uart_rx(void) {}").split())
         self.assertMatch("文件读取", "lfs_file_read")
         self.assertMatch("RT-Thread 定时器启动", "rt_thread rt_timer_start")
+        self.assertMatch("信号量释放", "rt_sem_release")
+        self.assertMatch("MQTT 发布", "MQTT_Publish")
+        self.assertMatch("电机转速", "Motors::setSpeed")
+        self.assertMatch("图表创建", "lv_chart_create")
+        self.assertMatch("加速度", "raw_acceleration_get")
         self.assertMatch("脉宽调制", "timer_pwm")
         self.assertMatch("瓷片电容", "贴片瓷片电容器")
 

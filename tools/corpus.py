@@ -10,7 +10,7 @@ import sqlite3
 import sys
 
 from corpus_index import CATALOG, DB, connect, sync, url
-from corpus_review import validate_reviews
+from corpus_review import source_family, validate_reviews
 from corpus_terms import query_groups
 
 
@@ -30,7 +30,8 @@ def stats(db):
                         (threshold,)).fetchone()[0]
     excluded = [dict(row) for row in db.execute("SELECT * FROM rejected")]
     total = sum(r["extracted"] for r in rows)
-    return {"sources": len(rows), "files": sum(r["files"] for r in rows),
+    return {"sources": len(rows), "families": len({source_family(r["repo"]) for r in rows}),
+            "files": sum(r["files"] for r in rows),
             "extracted": total, "filtered": total - n, "duplicates": n - unique,
             "searchable": unique, "min_score": threshold, "rejected_files": excluded,
             "hosts": dict(Counter(r["host"] for r in rows)), "by_source": rows,
@@ -74,9 +75,14 @@ def search(db, query, *, limit=5, source=None, license_id=None, host=None, stric
         words = set(" ".join(row[key] for key in ("names", "keywords", "docs", "terms")).split())
         matched = sum(not words.isdisjoint(g) for g in groups)
         exact = int(row["symbol"].casefold() == query.strip().casefold())
-        named = sum(not set(row["names"].split()).isdisjoint(g) for g in groups)
+        name_parts = row["names"].split()
+        named = sum(not set(name_parts).isdisjoint(g) for g in groups)
+        # 同样命中时优先接口本身，避免附带更多限定词的辅助函数挤掉目标。
+        # 第一个词可能是完整标识符，后面才是拆出的独立词。
+        parts = name_parts[1:] if len(name_parts) > 1 else name_parts
+        direct = int(bool(parts) and all(any(word in g for g in groups) for word in parts))
         public = int(not row["symbol"].startswith("_") and not row["symbol"].endswith("_"))
-        rank = (matched, exact, named, public, -row["relevance"], row["score"])
+        rank = (matched, exact, named, public, direct, -row["relevance"], row["score"])
         record = describe(row)
         record.update(matched=matched, groups=len(groups))
         key = row["fingerprint"]
@@ -120,17 +126,24 @@ def eligible_records(db):
 
 
 def candidates(records, per_source, exclude=()):
-    """轮流取各来源的候选，避免一个超大仓库占满审核队列。"""
+    """镜像共用配额。仓库内优先覆盖不同文件，再轮流取同一文件的其他实现。"""
     queues = defaultdict(list)
-    for item in records.values():
-        queues[(item["host"], item["repo"])].append(item)
     seen = set(exclude)
-    for key in queues:
-        queues[key].reverse()
+    counts = Counter()
+    for item in records.values():
+        if item["fingerprint"] in seen:
+            continue
+        key = source_family(item["repo"])
+        path = (key, item["path"])
+        queues[key].append((counts[path], item))
+        counts[path] += 1
+    for queue in queues.values():
+        queue.sort(key=lambda pair: pair[0])
+        queue.reverse()
     for _ in range(per_source):
         for key in sorted(queues):
             while queues[key]:
-                item = queues[key].pop()
+                _, item = queues[key].pop()
                 if item["fingerprint"] in seen:
                     continue
                 seen.add(item["fingerprint"])
@@ -150,7 +163,8 @@ def output(path, text):
 
 
 def summary(info):
-    print(f"{info['sources']} 个仓库，{info['files']} 份源码，提取 {info['extracted']} 个实现，"
+    print(f"{info['sources']} 个来源，归为 {info['families']} 组，{info['files']} 份源码，"
+          f"提取 {info['extracted']} 个实现，"
           f"过滤 {info['filtered']} 个，重复 {info['duplicates']} 个，可检索 {info['searchable']} 个。")
     print("获取方式", info["fetched"])
     for entry in info["by_source"]:
@@ -167,6 +181,7 @@ def main():
     s.add_argument("--catalog", type=Path, default=CATALOG)
     s.add_argument("--latest", action="store_true", help="解析各仓库当前分支的新提交")
     s.add_argument("--refresh", action="store_true", help="忽略已有缓存")
+    s.add_argument("--resume", action="store_true", help="保留已通过筛选的进度，支持限流或中断后继续")
     s.add_argument("--offline", action="store_true", help="只使用已缓存或离线提供的文件")
     s.add_argument("--mirror", type=Path, help="经独立校验的本地镜像根目录")
     sub.add_parser("stats", help="统计与拒收原因")
@@ -196,7 +211,7 @@ def main():
     op = args.action
     if op == "sync":
         sync(args.db, args.catalog, latest=args.latest, offline=args.offline,
-             refresh=args.refresh, mirror=args.mirror)
+             refresh=args.refresh, mirror=args.mirror, resume=args.resume)
     with closing(connect(args.db)) as db:
         if op in ("stats", "sync"):
             result = stats(db)

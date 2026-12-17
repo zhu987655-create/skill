@@ -32,6 +32,21 @@ class FileQualityTests(unittest.TestCase):
                 self.assertEqual(inspect_file(inline, name, inline), inline.decode())
                 self.assertEqual(inspect_file(inline, name, b""), inline.decode())
 
+    def test_bsd_variants_not_interchangeable(self):
+        bsd2 = BSD.split(b"Neither")[0] + (
+            b"Provided by the copyright holders and contributors as is. Implied warranties. "
+            b"Loss of use, business interruption. Possibility of such damage.")
+        header = b"/* " + bsd2 + b" */\n" + BODY
+        self.assertEqual(inspect_file(header, "BSD-2-Clause", header), header.decode())
+        for source, expected, terms in [
+                (BODY, "BSD-2-Clause", BSD), (header, "BSD-3-Clause", BSD),
+                (BODY, "BSD-2-Clause", bsd2 + b" Neither the name"),
+                (BODY, "BSD-2-Clause", bsd2 + b" All advertising materials"),
+                (BODY, "BSD-2-Clause", bsd2 + b" BSD-3-Clause"),
+                (BODY, "BSD-3-Clause", bsd2), (BODY, "MIT", bsd2)]:
+            with self.assertRaises(ValueError):
+                inspect_file(source, expected, terms)
+
     def test_reject_ambiguous_or_absent_terms(self):
         tag = b"// SPDX-License-Identifier: MIT\n"
         for data, name, terms in [

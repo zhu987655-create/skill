@@ -19,10 +19,12 @@
 使用 [采集与检索指南](CORPUS.md) 建立本地参考库。可编辑 [来源清单](corpus/sources.json)，选择 GitHub 和 Gitee 的具体仓库和文件。首次同步需要联网，程序自动核对来源、筛选、提取函数或 RTL 模块、去重和建立全文索引。
 
 ```powershell
-python -B -X utf8 tools/corpus.py sync
+python -B -X utf8 tools/corpus.py sync --resume
 python -B -X utf8 tools/corpus.py check
 python -B -X utf8 tools/corpus.py search "FreeRTOS 队列中断发送"
 ```
+
+扩充清单包含 61 个仓库来源的 278 份源码，含 MCU 驱动、RTOS、协议栈、产品板级支持、DSP、端侧推理与 RTL。首次采集会发起较多匿名请求。遇到限流时，等平台恢复后再次运行同一条带 `--resume` 的命令，已通过筛选的文件可复用。
 
 需要在 Codex 中按需调用时，建库后运行 `python -B tools/manage_skill.py apply --with-corpus`。索引和待审记录仅保存在本机。审核授权和验证依据后才可导出训练候选，工具不会自动训练。
 

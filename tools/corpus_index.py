@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import stat
 import tempfile
 from urllib.parse import quote
 
@@ -21,9 +22,11 @@ from corpus_transport import MAX_FILE_BYTES, fetch_file, resolve_revision, valid
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "corpus/sources.json"
 DB = ROOT / ".corpus/index.sqlite3"
-SCHEMA = """
+RESUME_ID = int.from_bytes(b"EFS1", "big")
+CACHE_TABLE = "CREATE TABLE cache(host,repo,revision,path,sha256,body BLOB, PRIMARY KEY(host,repo,revision,path))"
+SCHEMA = f"""
 CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE TABLE cache(host,repo,revision,path,sha256,body BLOB, PRIMARY KEY(host,repo,revision,path));
+{CACHE_TABLE};
 CREATE TABLE documents(doc INTEGER PRIMARY KEY, source,host,repo,revision,path,tags,
                        license,license_path,license_sha256,file_sha256, UNIQUE(host,repo,revision,path));
 CREATE TABLE blocks(id TEXT UNIQUE,doc INTEGER REFERENCES documents(doc),symbol,start,end,
@@ -96,17 +99,20 @@ def load_catalog(path, latest=False):
     return config
 
 
-def read_bytes(key, old, mirror, offline, counts):
+def read_bytes(key, old, mirror, offline, counts, checkpoint=None):
     host, repo, rev, path = key
-    if old is not None:
-        cached = old.execute(
+    for label, db in (("resume", checkpoint), ("cache", old)):
+        if db is None:
+            continue
+        cached = db.execute(
             "SELECT sha256,body FROM cache WHERE host=? AND repo=? AND revision=? AND path=?", key
         ).fetchone()
         if cached is not None:
-            if sha(cached["body"]) != cached["sha256"]:
+            digest, body = cached
+            if not isinstance(body, bytes) or len(body) > MAX_FILE_BYTES or sha(body) != digest:
                 raise ValueError(f"缓存损坏，请使用 --refresh 重取 {repo}/{path}")
-            counts["cache"] += 1
-            return cached["body"]
+            counts[label] += 1
+            return body
     if mirror:
         base = mirror.resolve()
         candidate = (base / host / repo / rev / path).resolve()
@@ -167,7 +173,38 @@ def ingest(db, src, entry, body, notice, threshold):
 
 
 @contextmanager
-def staging(destination):
+def resume_cache(destination, enabled, refresh):
+    """限流或中断后保留已通过检查的原文。仅在正式索引替换成功后清理。"""
+    if not enabled:
+        yield None
+        return
+    path = destination.with_name(destination.name + ".resume.sqlite3")
+    try:
+        path.touch(exist_ok=False)
+        new = True
+    except FileExistsError:
+        new = False
+    identity = path.lstat()
+    if not stat.S_ISREG(identity.st_mode) or identity.st_nlink != 1:
+        raise ValueError(f"续传路径不是普通独立文件 {path}")
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=rw", uri=True)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        # 限定数据库用途及唯一表结构，不对同名的其他数据库执行写入或删除。
+        if new:
+            db.executescript(f"BEGIN; PRAGMA application_id={RESUME_ID}; {CACHE_TABLE}; COMMIT;")
+        schema = db.execute("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL").fetchall()
+        if db.execute("PRAGMA application_id").fetchone()[0] != RESUME_ID or schema != [(CACHE_TABLE,)]:
+            raise ValueError(f"非本工具的续传文件，请检查 {path}")
+        if refresh:
+            with db:
+                db.execute("DELETE FROM cache")
+        yield db
+    if os.path.samestat(identity, path.lstat()):
+        path.unlink()
+
+
+@contextmanager
+def staging(destination, resume=False, refresh=False):
     destination.parent.mkdir(parents=True, exist_ok=True)
     lock = destination.with_suffix(".sync.lock")
     try:
@@ -177,22 +214,23 @@ def staging(destination):
     try:
         with handle:
             handle.write(str(os.getpid()))
-        with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        with resume_cache(destination, resume, refresh) as checkpoint, \
+                tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
             stage = Path(tmp) / "new.sqlite3"
-            yield stage
+            yield stage, checkpoint
             os.replace(stage, destination)
     finally:
         lock.unlink(missing_ok=True)
 
 
-def sync(dest, catalog=CATALOG, *, latest=False, offline=False, refresh=False, mirror=None):
+def sync(dest, catalog=CATALOG, *, latest=False, offline=False, refresh=False, mirror=None, resume=False):
     if offline and latest:
         raise ValueError("--latest 需要联网，无法与 --offline 同时使用")
     if dest.is_symlink() or dest.suffix not in {".sqlite3", ".db"}:
         raise ValueError("索引必须是普通 .sqlite3 或 .db 文件")
     config = load_catalog(catalog, latest)
     counts = Counter()
-    with staging(dest) as stage:
+    with staging(dest, resume, refresh) as (stage, checkpoint):
         old = connect(dest) if dest.exists() else None
         try:
             with closing(sqlite3.connect(stage)) as db:
@@ -204,13 +242,21 @@ def sync(dest, catalog=CATALOG, *, latest=False, offline=False, refresh=False, m
 
                     def get(path):
                         return read_bytes((*key, path), None if refresh else old,
-                                          mirror, offline, counts)
+                                          mirror, offline, counts, None if refresh else checkpoint)
 
                     if src["license_path"] != "@self":
                         shared = get(src["license_path"])
                     for entry in src["files"]:
                         body = get(entry["path"])
-                        ingest(db, src, entry, body, body if shared is None else shared, config["min_score"])
+                        accepted = ingest(db, src, entry, body, body if shared is None else shared,
+                                          config["min_score"])
+                        if checkpoint is not None and accepted:
+                            # 只转存已通过整文件筛选的条目，不复用旧评分或索引。
+                            rows = db.execute(
+                                "SELECT * FROM cache WHERE host=? AND repo=? AND revision=? AND path IN (?,?)",
+                                (*key, entry["path"], src["license_path"]))
+                            with checkpoint:
+                                checkpoint.executemany("INSERT OR IGNORE INTO cache VALUES(?,?,?,?,?,?)", rows)
                 if not db.execute("SELECT 1 FROM lookup LIMIT 1").fetchone():
                     raise ValueError("没有合格的检索块，未替换原索引")
                 for key, value in {"catalog": config, "fetched": dict(counts),
