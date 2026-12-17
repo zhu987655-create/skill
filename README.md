@@ -12,7 +12,19 @@
 | 恢复上次变更之前的文件 | [Rollback-Embedded-Firmware.cmd](Rollback-Embedded-Firmware.cmd) | Python 3.9+，需要已有历史快照 |
 | 只安装或验证未改动的基础版 | [Install-Embedded-Firmware.cmd](Install-Embedded-Firmware.cmd) | Windows PowerShell，无需 Python |
 
-安装后在 Codex 新对话中输入 `$embedded-firmware-style` 并说明任务。工具在本地运行，不联网拉取更新，也不会上传你的配置。
+安装后在 Codex 新对话中输入 `$embedded-firmware-style` 并说明任务。安装、更新、回滚和本机检索均可离线进行。
+
+## 按需查阅公开驱动和硬件实现
+
+使用 [采集与检索指南](CORPUS.md) 建立本地参考库。可编辑 [来源清单](corpus/sources.json)，选择 GitHub 和 Gitee 的具体仓库和文件。首次同步需要联网，程序自动核对来源、筛选、提取函数或 RTL 模块、去重和建立全文索引。
+
+```powershell
+python -B -X utf8 tools/corpus.py sync
+python -B -X utf8 tools/corpus.py check
+python -B -X utf8 tools/corpus.py search "FreeRTOS 队列中断发送"
+```
+
+需要在 Codex 中按需调用时，建库后运行 `python -B tools/manage_skill.py apply --with-corpus`。索引和待审记录仅保存在本机。审核授权和验证依据后才可导出训练候选，工具不会自动训练。
 
 ## 设置个人规则
 

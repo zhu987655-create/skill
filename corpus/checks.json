@@ -1,0 +1,18 @@
+[
+  {"query":"BME280 温度补偿","source":"bosch","symbol":"compensate_temperature"},
+  {"query":"STM32 I2C 主机发送 DMA","source":"st","symbol":"HAL_I2C_Master_Transmit_DMA"},
+  {"query":"FreeRTOS 队列中断发送","source":"freertos","symbol":"xQueueGenericSendFromISR"},
+  {"query":"RT-Thread 定时器启动","source":"rtthread","symbol":"rt_timer_start"},
+  {"query":"ESP32 ST7789 初始化","source":"esp","symbol":"panel_st7789_init"},
+  {"query":"UART RX RTL","source":"titan","symbol":"uart_rx"},
+  {"query":"littlefs 文件读取","source":"littlefs","symbol":"lfs_file_read"},
+  {"query":"PWM 占空比","source":"micropython","symbol":"mp_machine_pwm_duty_set_u16"},
+  {"query":"AHT10 湿度","source":"aht10","symbol":"aht10_read_humidity"},
+  {"query":"TinyUSB FIFO 读取","source":"tinyusb","symbol":"tu_fifo_read"},
+  {"query":"MicroBitCompass 校准","source":"microbit","symbol":"MicroBitCompass::calibrate"},
+  {"query":"RP2040 SPI 读取","source":"pico","symbol":"spi_read_blocking"},
+  {"query":"zephyr bme280 湿度补偿","source":"zephyr","symbol":"bme280_compensate_humidity"},
+  {"query":"ESP32 串口接收","empty":true},
+  {"query":"Zephyr EEPROM 写入","empty":true},
+  {"query":"STM32F103 I2C 发送","empty":true}
+]

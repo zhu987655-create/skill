@@ -11,6 +11,8 @@ import unittest
 from unittest.mock import patch
 
 import skill_storage
+import corpus_index
+from test_corpus_index import MIT, CODE
 
 
 SKILL = "embedded-firmware-style"
@@ -70,6 +72,25 @@ class ManageSkillTest(unittest.TestCase):
     def add_patch(self, find="old"):
         edits = [{"path": NOTES, "find": find, "replace": "new"}]
         self.patch.write_text(json.dumps({"edits": edits}), encoding="utf-8")
+
+    def test_opt_in_corpus_is_local_and_survives_update(self):
+        self.manage("preview", "--with-corpus", ok=False)
+        catalog = self.repo / "sources.json"
+        catalog.write_text(json.dumps(dict(schema=1, min_score=60, sources=[dict(
+            id="one", host="github", repo="test/one", revision="a"*40, license="MIT",
+            license_path="LICENSE", files=[dict(path="demo.c", tags="demo")])])), encoding="utf-8")
+        with patch.object(corpus_index, "fetch_file", side_effect=[MIT, CODE]):
+            corpus_index.sync(self.repo / ".corpus/index.sqlite3", catalog)
+        self.manage("preview", "--with-corpus")
+        self.assertFalse(self.target.exists())
+        self.manage("apply", "--with-corpus")
+        installed = snapshot(self.target)
+        self.assertIn(str(self.repo / "tools/corpus.py").encode(), installed["SKILL.md"])
+        self.assertEqual(set(installed), set(snapshot(self.src)))
+        self.manage("apply")
+        self.assertEqual(snapshot(self.target), installed)
+        self.manage("apply", "--without-corpus")
+        self.assertEqual(snapshot(self.target), snapshot(self.src))
 
     def test_preview_repeat_and_disable_patch(self):
         self.rules.write_bytes("只在接口声明处写参数说明。\n".encode())

@@ -43,7 +43,8 @@ def source_files():
         if rel.casefold() in seen:
             raise ValueError(f"Windows 文件名冲突 {rel}")
         seen.add(rel.casefold())
-        if path.name in {".git", "__pycache__", ".env"} or path.suffix == ".pyc":
+        if (path.name.casefold() in {".git", "__pycache__", ".env", ".corpus"}
+                or path.suffix.casefold() in {".pyc", ".sqlite3", ".db", ".jsonl"}):
             raise ValueError(f"请移出本地配置或缓存后再打包 {path}")
         if stat.S_ISREG(info.st_mode):
             files[rel] = path.read_bytes()

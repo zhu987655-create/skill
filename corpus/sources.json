@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "min_score": 60,
+  "sources": [
+    {
+      "id": "st",
+      "host": "github",
+      "repo": "STMicroelectronics/stm32f4xx-hal-driver",
+      "branch": "master",
+      "revision": "fc6e7d820491b7bd42758024cdf07902caf4a9f8",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE.md",
+      "files": [
+        {
+          "path": "Src/stm32f4xx_hal_i2c.c",
+          "tags": "STM32F4 HAL I2C"
+        },
+        {
+          "path": "Src/stm32f4xx_hal_uart.c",
+          "tags": "STM32F4 HAL UART"
+        }
+      ]
+    },
+    {
+      "id": "pico",
+      "host": "github",
+      "repo": "raspberrypi/pico-sdk",
+      "branch": "master",
+      "revision": "079c6f39023649b154152db30f1d781e884879bc",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE.TXT",
+      "files": [
+        {
+          "path": "src/rp2_common/hardware_i2c/i2c.c",
+          "tags": "Pico SDK RP2040 I2C"
+        },
+        {
+          "path": "src/rp2_common/hardware_spi/spi.c",
+          "tags": "Pico SDK RP2040 SPI"
+        }
+      ]
+    },
+    {
+      "id": "bosch",
+      "host": "github",
+      "repo": "boschsensortec/BME280_SensorAPI",
+      "branch": "master",
+      "revision": "c90d419492e26dd95586598a794e65eb2760753a",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "bme280.c",
+          "tags": "BME280 SensorAPI Bosch"
+        }
+      ]
+    },
+    {
+      "id": "esp",
+      "host": "github",
+      "repo": "espressif/esp-idf",
+      "branch": "master",
+      "revision": "a2c3a03446a23e173a92424d38a70934b5f6e9e5",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "components/esp_driver_i2c/i2c_master.c",
+          "tags": "ESP32 ESP-IDF I2C"
+        },
+        {
+          "path": "components/esp_lcd/src/esp_lcd_panel_st7789.c",
+          "tags": "ESP32 ESP-IDF ST7789 LCD"
+        }
+      ]
+    },
+    {
+      "id": "titan",
+      "host": "github",
+      "repo": "lowRISC/opentitan",
+      "branch": "master",
+      "revision": "a769ee4164d07f0cd43b36dffa4c3aa21c0d82d1",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "hw/ip/i2c/rtl/i2c.sv",
+          "tags": "OpenTitan SystemVerilog RTL I2C"
+        },
+        {
+          "path": "hw/ip/uart/rtl/uart_rx.sv",
+          "tags": "OpenTitan SystemVerilog RTL UART RX"
+        },
+        {
+          "path": "hw/ip/uart/rtl/uart_tx.sv",
+          "tags": "OpenTitan SystemVerilog RTL UART TX"
+        }
+      ]
+    },
+    {
+      "id": "microbit",
+      "host": "github",
+      "repo": "lancaster-university/microbit-dal",
+      "branch": "master",
+      "revision": "318c6abbb3d952d3f49a595a726486230e82fb5b",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "source/drivers/MicroBitCompass.cpp",
+          "tags": "BBC microbit compass 磁力计"
+        },
+        {
+          "path": "source/drivers/MicroBitDisplay.cpp",
+          "tags": "BBC microbit display LED"
+        }
+      ]
+    },
+    {
+      "id": "freertos",
+      "host": "github",
+      "repo": "FreeRTOS/FreeRTOS-Kernel",
+      "branch": "main",
+      "revision": "c47de1b5fa835d94dca33d393ff0cd9a24fa4945",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "files": [
+        {
+          "path": "queue.c",
+          "tags": "FreeRTOS Queue"
+        },
+        {
+          "path": "stream_buffer.c",
+          "tags": "FreeRTOS stream buffer"
+        }
+      ]
+    },
+    {
+      "id": "zephyr",
+      "host": "github",
+      "repo": "zephyrproject-rtos/zephyr",
+      "branch": "main",
+      "revision": "d136fb1bb1c5f45e6706904bc9ded9aa8d9f03cb",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "drivers/sensor/bosch/bme280/bme280.c",
+          "tags": "Zephyr BME280 Bosch"
+        },
+        {
+          "path": "drivers/serial/uart_nrfx_uarte.c",
+          "tags": "Zephyr NRF UART UARTE"
+        }
+      ]
+    },
+    {
+      "id": "littlefs",
+      "host": "github",
+      "repo": "littlefs-project/littlefs",
+      "branch": "master",
+      "revision": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "license": "BSD-3-Clause",
+      "license_path": "LICENSE.md",
+      "files": [
+        {
+          "path": "lfs.c",
+          "tags": "littlefs filesystem 闪存 存储 文件系统"
+        }
+      ]
+    },
+    {
+      "id": "tinyusb",
+      "host": "github",
+      "repo": "hathach/tinyusb",
+      "branch": "master",
+      "revision": "a347c62014c59a5f3782d9b6759fbeb139672402",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/class/cdc/cdc_device.c",
+          "tags": "TinyUSB USB CDC"
+        },
+        {
+          "path": "src/common/tusb_fifo.c",
+          "tags": "TinyUSB USB FIFO"
+        }
+      ]
+    },
+    {
+      "id": "micropython",
+      "host": "github",
+      "repo": "micropython/micropython",
+      "branch": "master",
+      "revision": "483a622c44df09ef52c32381fddf0a32d605b9fd",
+      "license": "MIT",
+      "license_path": "@self",
+      "files": [
+        {
+          "path": "ports/rp2/machine_pwm.c",
+          "tags": "MicroPython RP2040 RP2 PWM"
+        },
+        {
+          "path": "ports/esp32/machine_i2c.c",
+          "tags": "MicroPython ESP32 I2C"
+        },
+        {
+          "path": "ports/stm32/machine_i2c.c",
+          "tags": "MicroPython STM32 I2C"
+        }
+      ]
+    },
+    {
+      "id": "aht10",
+      "host": "gitee",
+      "repo": "rt-thread_-yoc/aht10",
+      "branch": "master",
+      "revision": "0468e99bbee5268ec1aee915275232a5476e80a9",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/aht10.c",
+          "tags": "RT-Thread AHT10 Sensor"
+        }
+      ]
+    },
+    {
+      "id": "rtthread",
+      "host": "gitee",
+      "repo": "rtthread/rt-thread",
+      "branch": "master",
+      "revision": "cfb22972719c9ef1509d57c73d8789ec7ff8317d",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "files": [
+        {
+          "path": "src/timer.c",
+          "tags": "RT-Thread RTOS Timer"
+        }
+      ]
+    }
+  ]
+}
