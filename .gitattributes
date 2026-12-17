@@ -1,5 +1,7 @@
 embedded-firmware-style/** -text
 *.zip binary
-/Install-Embedded-Firmware.cmd text eol=crlf
+/Install-Embedded-Firmware.cmd -text
+/manifest.json text eol=lf
+/tools/*.py text eol=lf
 /README.md text eol=lf
 /embedded-firmware-style-guide.md text eol=lf

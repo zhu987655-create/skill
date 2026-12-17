@@ -1,0 +1,1342 @@
+{
+  "schema": 1,
+  "skill": "embedded-firmware-style",
+  "version": "sha256-5573c78295f071cf",
+  "archive": "embedded-firmware-style-general-lgbl.zip",
+  "sha256": "5573c78295f071cf6c2386c57fb13657cf917f132fdf8d5b7d9e1767c4d0666f",
+  "fileCount": 333,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "150732796ac37f87da9893d3daf034d31048ecd114bf7555aee9b61f3d432121"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "4653457320633075b3beac23028969b400235141e700a7742b3f5cdd9b540467"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/assets/IMAGE.md",
+      "sha256": "843eca449aa1ee4fbb20c25fd01a376bec758dffb70616e468e6f255c8de6283"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/guide.md",
+      "sha256": "5970c4a3aee6b44bed0a767783849c5e2e768bd8281d82466ecb4b46821d3e9a"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/reference/board-hardware.md",
+      "sha256": "53da404e790ddc8e39bfa4c99dcec910415d6a0bae1283fe90754488d40b8128"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/reference/esp32-soc.md",
+      "sha256": "e73c568f32e72c314c403b4972a30b05f4959aad6abdee911079c88ffc6f13b7"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/reference/recipes.md",
+      "sha256": "f268aab836d322c9778e5a03ee82d57db09ab8562782262eda74cf74ed9a0221"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/.gitignore",
+      "sha256": "58184650e28f658a0e4ef03242b5f1244318165dc768de0fa72ba0a82ecd6167"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/CMakeLists.txt",
+      "sha256": "9357bc2da570f8ac853e93106e64280fa94cfaaa5650d3af08fb07316775bf08"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/README.md",
+      "sha256": "b012f54cf39f9e917f029edaca51654ee4a2bc0d609674c65035d9a845ea833a"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/include/app.h",
+      "sha256": "b1e082340feeac17f8ea06b12bfd294655cb9929dd7c34646157077b3bf5ba22"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/include/board.h",
+      "sha256": "d8b60938a7bba900dba4c6758d55ba14d01df6fac57e59829b6645dc92ccd027"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/partitions.csv",
+      "sha256": "8c84c479e3a095b220ccdd8c2ce7fa8a4b67d4d13a02e98526aec48ad0218f61"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/platformio.ini",
+      "sha256": "2647bb68a367df0be386cef4fb9f40e4ab2a00f811b0f5d05a29d5fcb760ace1"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/sdkconfig.defaults",
+      "sha256": "3e58b90b1649f681e9cde0e154739ebbe1c9d9c7171afb08a4690aacde0a7d11"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/src/CMakeLists.txt",
+      "sha256": "b70d0c06519e2f0364de140008a6ee23540cf007b285dc99685fb4369d1ccfee"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/src/analog.c",
+      "sha256": "41aaaefaae19d3741e4acd9729ade39533ecd93a08aa6f2bebade8e09677a21f"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/src/board_report.c",
+      "sha256": "bf36bd6ddfc7965f8224df5f5709f4c12e49b7eeef2338e68ec0c77a0f830523"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/src/main.c",
+      "sha256": "5d1943bd691421f0722844184c7186b50a1016e7e2d3cbdf3b3399fff5bb98e5"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/src/wifi_scan.c",
+      "sha256": "576de6ba6ef8ca96336e234b1139c227a20e16dc6b7de47d19d868950fca8234"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/variants/minimal/main.c",
+      "sha256": "4e59afedf0b3a35054d2e0a2c99a3dedb1efc41655fe03b1ac5fee43fb2ef9ba"
+    },
+    {
+      "path": "boards/esp32-wroom-30pin/template/variants/new-project.sh",
+      "sha256": "fa5c5de4fc5bd3baadaf9f8c1523ecd077f58bb1dbc12160f70c7163d85067ff"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/assets/IMAGE.md",
+      "sha256": "c80fece8448aab7b17d30558a6c401797c0fde772ed6feebf2ebfaa72cf36cd5"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/guide.md",
+      "sha256": "2014ffe1be5c101d723b7efeece5ff8e9c589db328e78ccbd7c48b8d9006b2c8"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/reference/board-hardware.md",
+      "sha256": "6806f727ffd31c2c93bcbda19a5d7f9e8f8dd166e463501288c5c26369b5c83e"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/reference/esp32-soc.md",
+      "sha256": "e73c568f32e72c314c403b4972a30b05f4959aad6abdee911079c88ffc6f13b7"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/reference/recipes.md",
+      "sha256": "641bbb65651daaf336675e8c7417fbfefa109a54f9caeee7a3deeb399345bd65"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/.gitignore",
+      "sha256": "58184650e28f658a0e4ef03242b5f1244318165dc768de0fa72ba0a82ecd6167"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/CMakeLists.txt",
+      "sha256": "9357bc2da570f8ac853e93106e64280fa94cfaaa5650d3af08fb07316775bf08"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/README.md",
+      "sha256": "93f8d124ed0cc479190f2b02b38378700f97f28986e8fbcdcca815f4db3c9004"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/include/app.h",
+      "sha256": "b1e082340feeac17f8ea06b12bfd294655cb9929dd7c34646157077b3bf5ba22"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/include/board.h",
+      "sha256": "1aeb8feb2f7eaae60df7161cba791ef8183196b75cbf612ca4e2f42fe9b7c2f5"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/partitions.csv",
+      "sha256": "8c84c479e3a095b220ccdd8c2ce7fa8a4b67d4d13a02e98526aec48ad0218f61"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/platformio.ini",
+      "sha256": "280607c11ea8a6f7cd0345d3b1d71def9e9fc404a968d92a58aa31de04b34b9e"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/sdkconfig.defaults",
+      "sha256": "3e58b90b1649f681e9cde0e154739ebbe1c9d9c7171afb08a4690aacde0a7d11"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/src/CMakeLists.txt",
+      "sha256": "b70d0c06519e2f0364de140008a6ee23540cf007b285dc99685fb4369d1ccfee"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/src/analog.c",
+      "sha256": "41aaaefaae19d3741e4acd9729ade39533ecd93a08aa6f2bebade8e09677a21f"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/src/board_report.c",
+      "sha256": "bf36bd6ddfc7965f8224df5f5709f4c12e49b7eeef2338e68ec0c77a0f830523"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/src/main.c",
+      "sha256": "5d1943bd691421f0722844184c7186b50a1016e7e2d3cbdf3b3399fff5bb98e5"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/src/wifi_scan.c",
+      "sha256": "576de6ba6ef8ca96336e234b1139c227a20e16dc6b7de47d19d868950fca8234"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/variants/minimal/main.c",
+      "sha256": "4e59afedf0b3a35054d2e0a2c99a3dedb1efc41655fe03b1ac5fee43fb2ef9ba"
+    },
+    {
+      "path": "boards/esp32-wroom-36pin/template/variants/new-project.sh",
+      "sha256": "fa5c5de4fc5bd3baadaf9f8c1523ecd077f58bb1dbc12160f70c7163d85067ff"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/assets/IMAGE.md",
+      "sha256": "266388e436bd459fbb9e177d156215fb072ac37e8a4107e6ebf898d01752e8ac"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/guide.md",
+      "sha256": "930c5c104a5c713e518630bfd256ef273332e635bf3f207f07eb4e86056874b9"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/reference/board-hardware.md",
+      "sha256": "3e0f3f27e71d155351b7fb9da5ec77434381cd7207df8a858f58263ddb0570e0"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/reference/esp32-soc.md",
+      "sha256": "e73c568f32e72c314c403b4972a30b05f4959aad6abdee911079c88ffc6f13b7"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/reference/recipes.md",
+      "sha256": "1e090edfa0f4cc776708c81cc05c1da45ba4616e1b45f00b15da3fbc3b0bbd30"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/.gitignore",
+      "sha256": "58184650e28f658a0e4ef03242b5f1244318165dc768de0fa72ba0a82ecd6167"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/CMakeLists.txt",
+      "sha256": "9357bc2da570f8ac853e93106e64280fa94cfaaa5650d3af08fb07316775bf08"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/README.md",
+      "sha256": "2a62397ac11bb1c086839fea5b8a271ab0b79d19020537c0194aff239263bc00"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/include/app.h",
+      "sha256": "b1e082340feeac17f8ea06b12bfd294655cb9929dd7c34646157077b3bf5ba22"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/include/board.h",
+      "sha256": "bb239de1dad7c8b002b2c675f3b17598b0aa08efb119a1c9141dfad9b3a3b979"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/partitions.csv",
+      "sha256": "8c84c479e3a095b220ccdd8c2ce7fa8a4b67d4d13a02e98526aec48ad0218f61"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/platformio.ini",
+      "sha256": "7f56df75706c6ebac29ba42a552908cf3540fab9ab528d9d18e30d71f30a8f9e"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/sdkconfig.defaults",
+      "sha256": "3e58b90b1649f681e9cde0e154739ebbe1c9d9c7171afb08a4690aacde0a7d11"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/src/CMakeLists.txt",
+      "sha256": "b70d0c06519e2f0364de140008a6ee23540cf007b285dc99685fb4369d1ccfee"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/src/analog.c",
+      "sha256": "41aaaefaae19d3741e4acd9729ade39533ecd93a08aa6f2bebade8e09677a21f"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/src/board_report.c",
+      "sha256": "bf36bd6ddfc7965f8224df5f5709f4c12e49b7eeef2338e68ec0c77a0f830523"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/src/main.c",
+      "sha256": "5d1943bd691421f0722844184c7186b50a1016e7e2d3cbdf3b3399fff5bb98e5"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/src/wifi_scan.c",
+      "sha256": "576de6ba6ef8ca96336e234b1139c227a20e16dc6b7de47d19d868950fca8234"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/variants/minimal/main.c",
+      "sha256": "4e59afedf0b3a35054d2e0a2c99a3dedb1efc41655fe03b1ac5fee43fb2ef9ba"
+    },
+    {
+      "path": "boards/esp32-wroom-38pin/template/variants/new-project.sh",
+      "sha256": "fa5c5de4fc5bd3baadaf9f8c1523ecd077f58bb1dbc12160f70c7163d85067ff"
+    },
+    {
+      "path": "boards/esp32c3-oled042/assets/IMAGE.md",
+      "sha256": "7f24b39c526c2513a589b2f19dc7deedf9b03f286f0cbd8310a8623a5f751cbc"
+    },
+    {
+      "path": "boards/esp32c3-oled042/guide.md",
+      "sha256": "868cf10977563c27d0e75643c09cda640e4baf6f77980696941bf77cd5f78687"
+    },
+    {
+      "path": "boards/esp32c3-oled042/reference/board-hardware.md",
+      "sha256": "5caea383af8b8cfae4b37302e6d150fa6ed586d8f1fba268a88d0315ab47f94e"
+    },
+    {
+      "path": "boards/esp32c3-oled042/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32c3-oled042/reference/esp32c3-soc.md",
+      "sha256": "c30c951b54e5962b4c0ffb8ab05311e265b27fc4eae3b5df50b1224161f612d4"
+    },
+    {
+      "path": "boards/esp32c3-oled042/reference/recipes.md",
+      "sha256": "c96f9549d56d3324ec35c04712770e4057fa731ea9801c88471dedf177b19c41"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/.gitignore",
+      "sha256": "614587908d365a3a73c21f0ddddaccfc5ff266c0492939c31948704898f702f4"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/CMakeLists.txt",
+      "sha256": "e92ec0558c604218959504df597d77388490a0174577b65edbc59b370bc37c40"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/README.md",
+      "sha256": "c947d724bc43b6d8362d475d10bd5f33341c58f189df490b0cdd2e876a70a979"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/include/board.h",
+      "sha256": "4cf0ef5389ec74181dc89bc99d408a4c897fe432c312069238bec108ba12d2c4"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/include/font5x7.h",
+      "sha256": "c3ecb3ad1009a97e5b82b5e41b48bf0297518e28f8605a1a68c711d717f5dacf"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/include/oled.h",
+      "sha256": "3fece385793695d1ca4d10cc7ba2c3e7f230cc51b23857a4b8b62b36d9c48422"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/platformio.ini",
+      "sha256": "fc67bfa023fcd123d08a45f3127b1294f38abe1c1297c5246873c4424b7b0868"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/scripts/genfont.py",
+      "sha256": "46f0449ac5b5a0c9ea8de1a1e85e5544697b31864b1ec77cdedc7ae7b9506a2d"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/sdkconfig.defaults",
+      "sha256": "631a5c5f83379269d78c03d1a3620d94b9d3f5cd8d6c4738f45f8a7e696ae5dc"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/src/CMakeLists.txt",
+      "sha256": "48a51738d7f9cab20749e3c0f553129f5d780e04c58658604ffa387ad0793c56"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/src/main.c",
+      "sha256": "241af651eb87132bdad40a4f8eb794d6f9df4536866540d173cd164b53f777ca"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/src/oled.c",
+      "sha256": "62a54a1ff8f9f31fbfe0a59f311888b9a271b865fbba06bd97b9dd97246fd603"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/variants/minimal/main.c",
+      "sha256": "79793ac364bac9a57add00e0837558514464e985668d58e7d0fec25ca0310b46"
+    },
+    {
+      "path": "boards/esp32c3-oled042/template/variants/new-project.sh",
+      "sha256": "109df3e82e05a887c24aba4e0f3d34c7123640f0ad3daab1c68363205a3890c0"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/assets/IMAGE.md",
+      "sha256": "2c0249329c6b8a4f9a5711bc0e8e1464388f6fb7f234e5df0b2406d3de3270f4"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/guide.md",
+      "sha256": "c631acf36817771fa864be3fcf35fdc26b1dfd7598e23d632fa2da56e88297fe"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/reference/board-hardware.md",
+      "sha256": "e9028a3751dc9c4dab91773aeb195ee39f3ca9c60cf38cc6336d75cccf9d77f9"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/reference/esp32c6-soc.md",
+      "sha256": "efb5a8ac62cdba7cd5c85641dca83d56a93d222e8fa3d49c3084f7c4b5c08524"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/reference/recipes.md",
+      "sha256": "a58a072f11c13accb4ba55a712cd5e367c345c23329bd49911dbdcd4926f4309"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/.gitignore",
+      "sha256": "e9e4ce9c318808001afa56051160052b023948044a9e1c7dc46a77046caf690f"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/CMakeLists.txt",
+      "sha256": "0ed30fc5e58819ece1b721200b4e873a27ce68738881d4fbf0d7cc13805355f2"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/README.md",
+      "sha256": "e1c812fc158f70a9075a5d9e5c2b25fd0df15ffc7e5f8cced91fe97d76a1f955"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/include/board.h",
+      "sha256": "af49b0337c2c57b7e877b83f27c02e9f09909e30b1b1352fd399234b1625d598"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/include/effects.h",
+      "sha256": "ad7fc9a40a1c61e1c6db62fb2e1ef8acca64c7c120bd5e10c8c8e8fc7fc341a4"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/include/font12x24.h",
+      "sha256": "60597b33506feca54226184b3d14eb89625f33f4840839b40b8ac59b00374e18"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/include/gfx.h",
+      "sha256": "292e64b3de2cad330959bbe7bcfa266cdafde1d7b84b3b4ae03f445927e70ca5"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/include/rgb_led.h",
+      "sha256": "1f670f585b291c61ef69229def03fa91f36619839e61bc0c039819a2c136b30c"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/platformio.ini",
+      "sha256": "6825175f7627137435230ec89c989b6c38952a3d0c143cf94207942e8ffa9aa1"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/scripts/genfont.py",
+      "sha256": "365fc129fae8b5474ebf21d882d894315421bcf1c74c1944bf11e1ca1dd3623a"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/sdkconfig.defaults",
+      "sha256": "24602a130c7849065c1ec8ebad0f2dd1110a8b0dc9891d70a7cec177c3a7b388"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/src/CMakeLists.txt",
+      "sha256": "5850b05ca560d59369f580493ec6de0b280f7a373e640d22f5493200c1c59736"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/src/effects.c",
+      "sha256": "fcf4f3918f96fd78cab6872ff3c152ffe015262389ffc076ac4c6764add4d8f8"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/src/gfx.c",
+      "sha256": "3f0b3c177cffbe81da2af1ae912072a4a73ddae7626cb59e6b480a85309128b8"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/src/main.c",
+      "sha256": "c55ca109f0bf07d3974c3488c537f35d0862b5a691403250d3abb1739cba525a"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/src/rgb_led.c",
+      "sha256": "1ad423d6917380d557bfda70adada7dafc6b1124874bf395f738296de22b4f96"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/variants/minimal/main.c",
+      "sha256": "f3fa4333c1a51737a6bcc7b15dfc9e574bacc3595551cf0ff7daa25e427bf8dc"
+    },
+    {
+      "path": "boards/esp32c6-lcd147/template/variants/new-project.sh",
+      "sha256": "1e0c72aeb7bf4a0192bbe1cb9a626105a2ebc6bda02eecd49e392e73e12b63c5"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/assets/IMAGE.md",
+      "sha256": "61d888477342fbc83474b04fbb9342e4ce65a7a8f997e8ce8bb46b850d8827f9"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/guide.md",
+      "sha256": "525f1f2c13593794e51a119a90e001a6c8cd4d0ca841db53a242ad365feeafd0"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/reference/board-hardware.md",
+      "sha256": "c0ef3d6dc025477a9d99b394c91ad857890cd0c4241ffad6fe6102fdb7cb7888"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/reference/esp32c6-soc.md",
+      "sha256": "e802b4f8f289d8d04c311ba48d3e3aab9dca30fa40d1ad361064f060a475c83a"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/reference/recipes.md",
+      "sha256": "e72faf07b4c70ab568ea0f25e8fe2e8338b362d8ab8a4f3e5666acccce99f32c"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/reference/touch-axs5106l.md",
+      "sha256": "963b242829bc37f6bf29b88d843cd967b7b098f174edda261e1d7ecd1ec96c29"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/.gitignore",
+      "sha256": "67d466c8db0d9e4710a8e1dfd0dd75227f5f9797463051c9046bac8211668207"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/CMakeLists.txt",
+      "sha256": "96c30172730ec4870d76ca21fdc20b17047079769c8bcda4c9f9abef8afee3d4"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/README.md",
+      "sha256": "07f3f068c7eecb12146f2edc4233a932aeea57e127c3dc64cc9bf47de8f9d797"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/axs5106l/CMakeLists.txt",
+      "sha256": "3ff8c752ce36ceddaf57091b8c57261d2ad1b6e35f01f8b42cb6243716afdf7a"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/axs5106l/axs5106l.c",
+      "sha256": "80f9afca831a82a9ec2079c236cf9495841e63352706d4994f48115a2498d604"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/axs5106l/include/axs5106l.h",
+      "sha256": "9f9b47c6a149536657b9b2d04c8c5c88e23546549a60877e7f3bc330ec629334"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/jd9853/CMakeLists.txt",
+      "sha256": "dce80898d2def60c15804350398b92c713cea0a03d8679f9fbd7912391c8c951"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/jd9853/esp_lcd_jd9853.c",
+      "sha256": "a69cf96c47a403391e724433616f421907072b15b414f59145311da9ebc96557"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/components/jd9853/include/esp_lcd_jd9853.h",
+      "sha256": "ea44ee450c2b472a61d2b754234a4640e7567d9634bbcda126cc51d430e9c1a0"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/include/board_pins.h",
+      "sha256": "e8771fe520652dde8e74a5184bb1bf2c170bc5c981b4671c2894882155d163f3"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/include/font5x7.h",
+      "sha256": "b78998767cdfdb34e6149d069725a7e646eacf0f75f2c2d629b62261ce00bf26"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/platformio.ini",
+      "sha256": "39c09ea72a6d29fbac2a618e53452870d44b17e18fbf03b08c08e2db95bca24d"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/sdkconfig.defaults",
+      "sha256": "66060a945c762a3877ae0b648177a6171a7f37803bbd4fd000fac4261df0558b"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/src/CMakeLists.txt",
+      "sha256": "e4d62d6f09f696d607dce4d1935ab05d863eba047682666d2cd00fd3699f564e"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/src/main.c",
+      "sha256": "ccd343f049fcdab2070310f58d4ab3f1ebc5b4833bd42f607bbf3d3c4b32eefa"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/variants/minimal/CMakeLists.txt",
+      "sha256": "4644d2bcac6f2288156ed51d1ddc1f0a3282380dfcc6e50f8a5902ea70c3510e"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/variants/minimal/main.c",
+      "sha256": "7b988e0d0c21d1667e06b6ad1bd9cf7cbeacbdf44fb613a781fed25c87d9dc03"
+    },
+    {
+      "path": "boards/esp32c6-touch-lcd147/template/variants/new-project.sh",
+      "sha256": "dc9c782db0b5b277769d0b159bef6a1f9ccb913fd1048d9ef90265de6eac71af"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/assets/IMAGE.md",
+      "sha256": "46e35f718a2d99cfc12b6559d8607e28734e7e6ab3b7b95976cbe0b17dddb8b8"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/guide.md",
+      "sha256": "2966b489895b7b30da05fa5af72718f439e5d86dedf572e0f83ad0936e06b6c6"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/reference/board-hardware.md",
+      "sha256": "5f01136c9cc5c6b717d560435f26189a94c770fe63315d7ef0aa64ffac151ec6"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/reference/esp32p4-soc.md",
+      "sha256": "2564042881836962e4fbdc7983d227cf45b470d3bd9951193a0ce9999a383c88"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/reference/recipes.md",
+      "sha256": "222682740d00707b833e078a7706d69eb11e25159690fe3137fb9f6f431c4462"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/.gitignore",
+      "sha256": "0b4abc69ebdb790cde4eda6542d302823178ef94debccfa2b6f7a93443c08411"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/CMakeLists.txt",
+      "sha256": "9f22b3686bb6803db9dd36707480207e7b6bfb649016aee0c5e41407e6e7832b"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/README.md",
+      "sha256": "74df802644c81b3caed064be713af966ac27880f0ad7a263a5182fcf8fee3f9f"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/include/app.h",
+      "sha256": "136d5795601a03efd31adfedfd517c2e7294d3aa2977e3392ec76c8064181312"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/include/board_pins.h",
+      "sha256": "0b096ae2c136dca316b0f604dc2af801ef45785abacbdcbb1f11651ec33a1918"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/platformio.ini",
+      "sha256": "ed6f1422cb6184502d772ed583e45a5d0734c46294b1732245fbc3cd933be5ce"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/sdkconfig.defaults",
+      "sha256": "61a8f931c938a7ed7a935d217390c94c207346ae6b8ac95434caf08668eb9e57"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/src/CMakeLists.txt",
+      "sha256": "5295069cf64c295837dd3fbd16146a753b31a1a0d4cc64b2f3e325fd7994c5f5"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/src/board_report.c",
+      "sha256": "542b0e4d888d7743a6955a595aedff916d7ef628daf7a0bf150358aee6cacd34"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/src/i2c_scan.c",
+      "sha256": "9dd1a2e8ac453d5ea2f7caf52c5d83c149c458f8f19e17dfff9c201c28a84480"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/src/main.c",
+      "sha256": "84b4cfd2e0199b14505e3212073e270782897aed5782650c3786dda5c8ce7c8a"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/variants/minimal/main.c",
+      "sha256": "ab93b09dec7ceea09a60a86eb370fff521e17c8ef8973a7b2cbe95fae4ded3bd"
+    },
+    {
+      "path": "boards/esp32p4-jc-m3-dev/template/variants/new-project.sh",
+      "sha256": "ba1f079e7b779071f42bccfffc752292850991096123c5665079b8f97becfb9d"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/assets/IMAGE.md",
+      "sha256": "d61d57bf9324544400a50a65ef4896ccafcafb79fa12150f27f70f44d6f8ce4f"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/guide.md",
+      "sha256": "be12447623f37f903e92f3ed190a1e4b1974c93709e555917370249adeda82e5"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/reference/board-hardware.md",
+      "sha256": "044d9a8e663845d96cf0f37b1ebf096b568f3bebf2514bcedecd45c88d186d58"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/reference/esp32p4-soc.md",
+      "sha256": "7b562be470a5b060644fa17722582ba53de208407fd432254519412ff299e876"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/reference/recipes.md",
+      "sha256": "9f781f29fed3dae963ab6574ca31276783e21d06c79f661da9cf994e0bca0d76"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/.gitignore",
+      "sha256": "2204dee7e91cccc1d8bf179641733dffa6d8dbb8183f9bfa9ccc304a89a300be"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/CMakeLists.txt",
+      "sha256": "4eedff330317be86bb2cc43c104329a5c27d3a74d5ee683b94edb392b12b4fcc"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/README.md",
+      "sha256": "624837fb3e457867e6897d56f5a04ac90a79e063d23cf38e813b420a9d23446d"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/include/app.h",
+      "sha256": "94964ce5141300e9030b01f3ba38169883d06f1be957c1c521d36ff49ffba30f"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/include/board_pins.h",
+      "sha256": "6387e39f3a787f81f8612b8185d6a9b4184717b8c7f524f611e27bddd1ffd6cf"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/include/font5x7.h",
+      "sha256": "b78998767cdfdb34e6149d069725a7e646eacf0f75f2c2d629b62261ce00bf26"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/platformio.ini",
+      "sha256": "2784aca1f0fe1b00dbbf955eac00e973748e03a97195c92f8e5b39ee93937c8d"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/sdkconfig.defaults",
+      "sha256": "a56d4b397c5ec0f171861295a13fe2ef68dc3dd7aa9da72c19d933e36532d0d1"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/CMakeLists.txt",
+      "sha256": "5295069cf64c295837dd3fbd16146a753b31a1a0d4cc64b2f3e325fd7994c5f5"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/battery.c",
+      "sha256": "8a3a0d889634aef10c981f729dc9179a61d7e573bd34245d0e05191ed4977907"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/board_report.c",
+      "sha256": "a918942ae5626dcd485138b0daf75aedf011c39364af7dc75d00b27e49dae6ac"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/display.c",
+      "sha256": "be710a3f173abe97691b41ec52568e8f888d9b225170c017e96f72260a7b1863"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/i2c_bus.c",
+      "sha256": "102d17298d3ea0a31f1026a1acbf96146ea9b972c8cb921d66e91686c6eb0770"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/idf_component.yml",
+      "sha256": "96a1bb3af4dc4a8a3dcafd7821912d219865adb568c773d5e33f670da1dd8b97"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/main.c",
+      "sha256": "0497cb5b100546ac52481efd72576a165a186dbcfb372a288cb638b669e6dd1c"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/src/touch.c",
+      "sha256": "a4a4d2eb589fad456d9116f9f9398864b17fcbed4075d50b91f8adfad7ab3b51"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/variants/minimal/main.c",
+      "sha256": "3e0308cf0f937c35f7e8785ac7049e7e73158412fa785506d079275786f9ad17"
+    },
+    {
+      "path": "boards/esp32p4-jc4880p443/template/variants/new-project.sh",
+      "sha256": "8678a23234bf309abdee60f2f97d82663d5e51bfd1b1d2933e34911f25bb5709"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/assets/IMAGE.md",
+      "sha256": "69f1cfa17b7cb095f52cf96b608951c1ec44b7758fd6523e8e3de4162243d240"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/guide.md",
+      "sha256": "5011522616fbcabe00f3405da52cc955df8356c664cb97c2ba02a9b8c84b7b91"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/reference/board-hardware.md",
+      "sha256": "8ccab4d552b1a5142b184fcf48c4d023450c0d2f3fa05ad1eeca1060214c36d9"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/reference/esp32s3-soc.md",
+      "sha256": "b8730d376c19f32e7fd67d3e3790f2b6dda8fac89a24482b23e6e56d87ae3c0d"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/reference/recipes.md",
+      "sha256": "656f718b44eb2168efd883c7b724641312bcc51bb5fd91b07c9d5c4bcb7ad16b"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/.gitignore",
+      "sha256": "5c1f1a54f51eea19bfc76d12d705d1773464a84e4933a3262531cde41a2f30e7"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/README.md",
+      "sha256": "b9eea805c5a529c0ca82f9170b01192390c08cbb38c22781cc7d851a388af779"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/include/app.h",
+      "sha256": "9d0899020e55c2c6c15d4e2df1330db5c70fa3d4dfa1451d110f5678b0fe4cad"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/include/board.h",
+      "sha256": "4b8d3bb68bfdefd980d33a4fc2a5bd1fcca261bf12c447dade07584e829a824b"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/partitions.csv",
+      "sha256": "0463dfdbcadd632138bcd23daab8a3552fb7c51320a1e489bc4195959ea11f6a"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/platformio.ini",
+      "sha256": "91800127152cd61740b04a2410602610b0287d2d8436d60872067c9169d38291"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/src/board_report.cpp",
+      "sha256": "72f926415125a8a4d5a6a81e8cab193f0660449671f228e02bbafdb9abfae791"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/src/camera.cpp",
+      "sha256": "c089655c9d30600c99b74d38e7abaf3084fb7889de49c830fc6fb202f56f1711"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/src/main.cpp",
+      "sha256": "0cb45077c8a9026b5e5c94a8ce1c1f05e460863535cc06c629dc847c0a8a036b"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/src/sdcard.cpp",
+      "sha256": "f9df2e6187bb78768a88e51aad52e930c6cdaf964fc3ff6f9dadd7b3fc6f416a"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/variants/minimal/main.cpp",
+      "sha256": "e1896ff570683b7f18593fd53a5c028702fa31e2e7ca127eb14ec82a8cc8d1b9"
+    },
+    {
+      "path": "boards/esp32s3-cam-40pin/template/variants/new-project.sh",
+      "sha256": "9af8f28b8f8be0d8f484753ad28ab5a830f8b6bede2896345e759e09b9e9ee36"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/assets/IMAGE.md",
+      "sha256": "0d0d8b95935ac7252413e7d265b8c095f111cc87496289b20e392cb839a470af"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/guide.md",
+      "sha256": "16bee4dcb35f43add68b7d7c124a018246de139ff00b2e0dbfc99c5adb2f0a01"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/reference/board-hardware.md",
+      "sha256": "e7576de10f469a40c0e9eb5712d587662d7dfab8bde691d2585221c4ce2055c8"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/reference/esp32-family.md",
+      "sha256": "9986bbc29433ed96642ba1c161fb4d0f407d524a6d3f20a5d9edea42a289ebe3"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/reference/esp32s3-soc.md",
+      "sha256": "9821961ce962fad8e45054f8f1814485586231fbad1cc3650f1ef8f469efb173"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/reference/recipes.md",
+      "sha256": "09574443f9a1905d7b42630e5f498ce829e4ba19d82e1f53f9f21aea2554d898"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/.gitignore",
+      "sha256": "5c1f1a54f51eea19bfc76d12d705d1773464a84e4933a3262531cde41a2f30e7"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/README.md",
+      "sha256": "9fd770e8227d18e92fa0fe0e9b028d896609bf8ad986ebc2bd8b9ae75e30fbbe"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/include/app.h",
+      "sha256": "5d21489cd325c7184825c5e22e2a801ed757bc3aa1e5847569fd976da9f2b37b"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/include/board_pins.h",
+      "sha256": "fbfd562d17de64547871e80f9256886b901a9c491a041fa5b29ad879c835a829"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/platformio.ini",
+      "sha256": "60a5e611c3a0036da4bb3a3c8dfd65ac0207a772448e5643760b1efb088c970a"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/src/board_report.cpp",
+      "sha256": "4581721523f33556ebce95e131353127443ac2ab232e3656a5dc3e96cb046fd7"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/src/display.cpp",
+      "sha256": "fdb54462ff8825bbef9197c982ffe22b00cd52bfe577a259cb83e676653eb2a8"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/src/main.cpp",
+      "sha256": "bbe41915db62fe9eab91dc162f471f9cc54ef21250096419ae94d2d6c03e877f"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/src/sensors.cpp",
+      "sha256": "9f194ff77555033941d027c3a5e174d6c9a1333157c2428530069e18bae340d2"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/variants/minimal/main.cpp",
+      "sha256": "2391a503a05a06506e9dfe82b23c0245ca6af40ae35235382a54280d5ed99e75"
+    },
+    {
+      "path": "boards/esp32s3-rlcd42/template/variants/new-project.sh",
+      "sha256": "1d2bcc0e113e31d63433010b85309af9e94bca82608429e089d9c0d29ade2f9a"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/assets/IMAGE.md",
+      "sha256": "d1f6fe8e64bec13c7e9bffa7437edeaedcab3aa54e8a313b8ee5b10cd030e57b"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/guide.md",
+      "sha256": "64a0a34daa64c0b2a8646ba8af470cf2a63de0cb6750f585c2c4c3e19d694594"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/reference/board-hardware.md",
+      "sha256": "5be1dfe75c96914e7ad00127da552e54d027ce82fe3637a7e0414b8050e782c3"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/reference/recipes.md",
+      "sha256": "59dabe32430a7a62d61b67e7dc4a5c1fe1b78037367ec0d9b8ed3758f3e842f7"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/.gitignore",
+      "sha256": "257544801b4f8a4bcce29a0fef81ae15ded6ee2f62d378055a83cfcd222ada81"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/README.md",
+      "sha256": "6b0a272acbb3499c7c43afb3cc3f13a1f8676c8d5113591603a02bcf7480a7f0"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/include/board.h",
+      "sha256": "60916428d996c86967f03ea3bca953f691859d5bd969efeccbd69c1140feb38d"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/include/usb_device.h",
+      "sha256": "cdd34531b54afb2aabe9d3f6a34064df3d63726eb12579de84796599abb540f2"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/include/usbd_cdc_if.h",
+      "sha256": "db52e6ecc6ec4f8926b3da94699f0a1ae8027683b2e6fc856b51a95a8c0301a5"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/include/usbd_conf.h",
+      "sha256": "c404058cc3d2c6b08d229d66e476d5339d2d71ed2eea66a4471a77ada9596623"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/include/usbd_desc.h",
+      "sha256": "b69b091d42b31bccf1a5c9488c7d249f14560963e29e8e7e03b7f93b320fd01f"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/ld/STM32F401RCTX_APP_0x08004000.ld",
+      "sha256": "99c0c1bf2599e61becce675b0f7e4b72cf3d643f68803c65e1854e99376c0860"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/platformio.ini",
+      "sha256": "e573fd99ea81c5b8807352b04de68fe5378f5c3d88e86f9fa602e57a8a8bd299"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/scripts/hid_upload.py",
+      "sha256": "2453274a25f8467710f8a8df92ff55d454e904f091bd3b19eea82d37411bfffc"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/scripts/weact_hid_flash.py",
+      "sha256": "ce6f0df2f4847b22405d2418a37b90d0b83e500a67895cc546df8399b36deb2a"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/boot_handoff.c",
+      "sha256": "13e6b595359e5b1712db854cca10775ba9cd339ea6725dc2c9103987b669e931"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/main.c",
+      "sha256": "ccd0c7313aa3c8d620d3b344307d2a1465813e7c04f4b89cd37685f75d6c6bdd"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/usb_device.c",
+      "sha256": "4e4e0d5e41ae16b0b4f332e18f32ccc48e2853cac494fc98a3d73297cb7adf0f"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/usbd_cdc_if.c",
+      "sha256": "4a6c3a4574e2ac5decf2891826c0b6990e9f5b47dc1f09776f666b44ca3c129f"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/usbd_conf.c",
+      "sha256": "e8df851cbc68f2229829610627d768f6359de8531417941958f349094f3ea740"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/src/usbd_desc.c",
+      "sha256": "48628212f27e44a9c05b616597378e7ea6160e85ff72ee8c0d43fc5c6791ebb6"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/variants/minimal/main.c",
+      "sha256": "03fedb7108eff4dd67dba144ae77ffbd3497e87ca5b6bfea501e3200ce3cdedf"
+    },
+    {
+      "path": "boards/stm32f401rc-blackpill/template/variants/new-project.sh",
+      "sha256": "7a144a8b3d3299a7db4428c9c47d9ea1dd7f7389abd610cf07e2cab725431e30"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/assets/IMAGE.md",
+      "sha256": "6395763d977efdee629db3f1363e7ee36663617f56cddd442f6c23355a0954d3"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/guide.md",
+      "sha256": "08f217c3af626425333bd929354da7d1474f369f1d00a25f321ffd2f0c4a5089"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/reference/board-hardware.md",
+      "sha256": "6a9f319dcf9bf371ffbb8226f0514b3926dd45553d29774be2d4442085be9eaf"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/reference/recipes.md",
+      "sha256": "e012c0f8baf3cf7ade1a053b873b5c0e14da18d8de7affd28790748505fbc344"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/.gitignore",
+      "sha256": "67cca8c6c85c4698d0b5592a07a40ef2c16e9270cbe2773c6798944272525125"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/README.md",
+      "sha256": "4de164d83e2a471624c53a652cb03393451d15b9e4e25b9db37ad86b42483fcc"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/README",
+      "sha256": "347170baf5c3013f398bc0f83fa43903acaab07248acd231663644535d229f88"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/board.h",
+      "sha256": "d4e376af8d6f4a3a34786edb8fe6209c34edb84047ce275a1eb3db32980876d8"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/temp_sensor.h",
+      "sha256": "1776ff84770b3e5880426453571b25e7ffa3199be97ba3b30e3b2ea704cce283"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/usb_device.h",
+      "sha256": "cdd34531b54afb2aabe9d3f6a34064df3d63726eb12579de84796599abb540f2"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/usbd_cdc_if.h",
+      "sha256": "f458ea6e461c569873fefc7987d049eec08c27920b3f51c188ea56dd20e6a4ab"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/usbd_conf.h",
+      "sha256": "c404058cc3d2c6b08d229d66e476d5339d2d71ed2eea66a4471a77ada9596623"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/include/usbd_desc.h",
+      "sha256": "b69b091d42b31bccf1a5c9488c7d249f14560963e29e8e7e03b7f93b320fd01f"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/README",
+      "sha256": "bb872e3005f9eb9c4bdaa38bd69dc935a4455e6c6982efb2d45161deb44f99f9"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_cdc.c",
+      "sha256": "50b507f2f42afb1fe65232a7144567a49ccda19e97c214166eadd6261ca374b5"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_cdc.h",
+      "sha256": "74e8344735af1711285dae8797104b0c02aa0967a7f65283cf99f81b70dff404"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_core.c",
+      "sha256": "3511f708b14bfeddce29a36fcc6b90adfb48726764ea428de638f99f17f24d38"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_core.h",
+      "sha256": "28967f78c4d89437124ad90df076766236884acfedcc6e2c81943f0370fa0253"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_ctlreq.c",
+      "sha256": "4a46c29ced0eec6e97ce1534f1c580350a027616925cb59ac54dc3d744bf84b5"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_ctlreq.h",
+      "sha256": "0d766fe68a0f746b29caa7c6ea1e96c45c5fca50360e1d224c19935a76eb666f"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_def.h",
+      "sha256": "3221537af84a522d06999e244206ecb1ce5de3c18a4fc9808dc9df39e57e9b7d"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_ioreq.c",
+      "sha256": "047c63014d1242a8d4254495d019f710bead71de566897c6daaf97f496a019b4"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/lib/USBDevice/usbd_ioreq.h",
+      "sha256": "fc7ffbed8ff7752453bb510493b43165ef29f4c5091e50fb6d0c4c8652d4f560"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/platformio.ini",
+      "sha256": "78cf8aaa6d9664df6460b394019c3d0f6f3c66cde33160815dff6454f76e8a66"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/main.c",
+      "sha256": "a3d740df30db29de0e96b04e8af3e83528baa6e30718aa3ad9ff387c1a3beea8"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/temp_sensor.c",
+      "sha256": "7c93119b8b254f368560a7c05052d7a5da2e641034cc687e9d14bd7a75bc6ade"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/usb_device.c",
+      "sha256": "4e4e0d5e41ae16b0b4f332e18f32ccc48e2853cac494fc98a3d73297cb7adf0f"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/usbd_cdc_if.c",
+      "sha256": "a7267ead27f07ffd35d1512acfce6faea4fef50cdf6030e65960ff89076adecd"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/usbd_conf.c",
+      "sha256": "e10992ee2cf125ca4795a14c255c447f667972d6f00a46c4709679bc475fe0dd"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/src/usbd_desc.c",
+      "sha256": "868f6086dd7f73fe38b19f14f0534eaba7ce21840ae3c6b4866e0d74159ce7f0"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/variants/minimal/main.c",
+      "sha256": "9b9e1ed1c427a7d6373023bd39e12581f327440825561aa31c32f845cfad4bf2"
+    },
+    {
+      "path": "boards/stm32f411-blackpill/template/variants/new-project.sh",
+      "sha256": "6e7fe4bdd8aec1519a759770f148ecc83397e2a314e80aa3353709d1065036c0"
+    },
+    {
+      "path": "boards/stm32h750-weact/assets/IMAGE.md",
+      "sha256": "e1febe43db4a496b2d35500ecf29b7bf708f5430c7695c887bf978331ca2aad8"
+    },
+    {
+      "path": "boards/stm32h750-weact/guide.md",
+      "sha256": "3803f20e1457e720d0da3f4d67f93301a4d37edcd9ad3eddbc145b70cc089621"
+    },
+    {
+      "path": "boards/stm32h750-weact/reference/board-hardware.md",
+      "sha256": "3531cbe6eca0d1ac54514b3319ed3da6e51ac7702b4202857eac0fa5f6d74807"
+    },
+    {
+      "path": "boards/stm32h750-weact/reference/recipes.md",
+      "sha256": "43960c8609736ba3b2b9b4d8378c147e488353f7984f664334f456a0166c178a"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/.gitignore",
+      "sha256": "67cca8c6c85c4698d0b5592a07a40ef2c16e9270cbe2773c6798944272525125"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/README.md",
+      "sha256": "69844c7bf6f335b581b798158078f6e312dec1b37afd1635196581fd091162e9"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/README",
+      "sha256": "347170baf5c3013f398bc0f83fa43903acaab07248acd231663644535d229f88"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/board.h",
+      "sha256": "6aa918f557a6f56b1e693e8179138d3e01c990c3d2d8cb2aaf14f73ad6fad587"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/lcd.h",
+      "sha256": "c88ba85364a4041387adbf94fc8b5e8f4e3af7b08fe949f8dfc49dbfee66f9bf"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/temp_sensor.h",
+      "sha256": "ce862aa63962a14ad09a9e05565448291ff5a9e5447103015b05da8bf676b552"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/usb_device.h",
+      "sha256": "a1bb354a88a57f1fc2bf1b7cc934958a1edbf8fe60d9f3865055eebbf71a7886"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/usbd_cdc_if.h",
+      "sha256": "82c1da49249ace041216414b6750b5071c15b80a162987ef72ea8552169ff66f"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/usbd_conf.h",
+      "sha256": "f1a779000e1b7250e3354d7a60c3168f641306856a40f91851b6ef803d6b3d4a"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/include/usbd_desc.h",
+      "sha256": "7df8f1f4498f16d15f666de0f1180a217d8238c1e61ca2459b89b49dfe368845"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/README",
+      "sha256": "bb872e3005f9eb9c4bdaa38bd69dc935a4455e6c6982efb2d45161deb44f99f9"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/font.h",
+      "sha256": "172fc22b642f748fdb40a83973d65a336b905a5fdb6e1740d6cccc5fdf2a8301"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/library.json",
+      "sha256": "ecd3f56980a20f17f36516e0e9b14d53dfad19693906ae3a7deb6a85d24a1bc4"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/st7735.c",
+      "sha256": "fdf655252e3ffb5ca01d30190ec25a76bc9f0fe95fa557c94f71954cce4cb0ec"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/st7735.h",
+      "sha256": "85897fbdb595f0930c75dc00b1a9fb06947b5151711975756b04c75c9e3d2521"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/st7735_reg.c",
+      "sha256": "6de7ae2339b26557c781cf20021c32df8d71a0112bf5cb1ccd67e3a5b579e4b7"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/ST7735/st7735_reg.h",
+      "sha256": "3ef4df2b553bbdc8e2cc2226838d0d26e152762281bb0299d3eff6032b2705d2"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/library.json",
+      "sha256": "f6fd75310ca07a595e9d0e8a40e003126770aed0f8f8c636f6552d617ca4281a"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_cdc.c",
+      "sha256": "50b507f2f42afb1fe65232a7144567a49ccda19e97c214166eadd6261ca374b5"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_cdc.h",
+      "sha256": "74e8344735af1711285dae8797104b0c02aa0967a7f65283cf99f81b70dff404"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_core.c",
+      "sha256": "3511f708b14bfeddce29a36fcc6b90adfb48726764ea428de638f99f17f24d38"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_core.h",
+      "sha256": "28967f78c4d89437124ad90df076766236884acfedcc6e2c81943f0370fa0253"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_ctlreq.c",
+      "sha256": "4a46c29ced0eec6e97ce1534f1c580350a027616925cb59ac54dc3d744bf84b5"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_ctlreq.h",
+      "sha256": "0d766fe68a0f746b29caa7c6ea1e96c45c5fca50360e1d224c19935a76eb666f"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_def.h",
+      "sha256": "3221537af84a522d06999e244206ecb1ce5de3c18a4fc9808dc9df39e57e9b7d"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_ioreq.c",
+      "sha256": "047c63014d1242a8d4254495d019f710bead71de566897c6daaf97f496a019b4"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/lib/USBDeviceCDC/usbd_ioreq.h",
+      "sha256": "fc7ffbed8ff7752453bb510493b43165ef29f4c5091e50fb6d0c4c8652d4f560"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/platformio.ini",
+      "sha256": "025aa7ed13ff1336de783cb27d3478fb50327151578a07c2529d12e090a7d803"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/lcd.c",
+      "sha256": "bb84c470ffdc5ed981b80cc2ab4f9301796db15babe92631d073f9e8b8bf6098"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/main.c",
+      "sha256": "a4bfa3d91390efd347d3e51bc3eaa150689311d0a3ccf0f6acbd9d0995219b36"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/stm32h7xx_hal_msp.c",
+      "sha256": "f4221871096f007b244795231a114a22acbf9b23e06feeead6e860f654ca9f8d"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/stm32h7xx_it.c",
+      "sha256": "3e83b6ae4bf1e2142d9f35bf16042628c14aba3b6c60b54bfbbea9adfd9ee1de"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/temp_sensor.c",
+      "sha256": "1b584f2e52a9b8ca2593787428ba018e726efac376561b08526e55f324d2e9c2"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/usb_device.c",
+      "sha256": "1642496054b1ec2d8b4b3feefead758b75a8232c9c976967aef38cb2ab6b4b8f"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/usbd_cdc_if.c",
+      "sha256": "e6c09f5057eec0a431ea7418d04efb8d4225854c2786c69204be0c66c2fbb805"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/usbd_conf.c",
+      "sha256": "3e60674e652bf585c4732f193fdc2a9a2a5ea22a299dab276f80ffee472b5439"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/src/usbd_desc.c",
+      "sha256": "d6e89960f45bbdd76f65a6c8f8fa9de7346655d52d6d3702f4225b0c3672a04e"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/variants/minimal/main.c",
+      "sha256": "99b632ba198b883292be77ac387687817481c62ef63090eadda6b69f3632a4c0"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/variants/minimal/stm32h7xx_it.c",
+      "sha256": "281859704e9b62591b7b6da981b1c4cbe0d75a3ffb4c3473d13555a8fa94577a"
+    },
+    {
+      "path": "boards/stm32h750-weact/template/variants/new-project.sh",
+      "sha256": "46aa8a8b977bd92190bd9be06a2eee570b63e4b1e23448d4aaf2885b36f07dec"
+    },
+    {
+      "path": "licenses/embedded-stm32-Apache-2.0.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/esp32-dev-MIT.txt",
+      "sha256": "21ac267c2b73a83124a1a40f1ac4e56e5cf749a12ec5a6db463643cb82d6c23f"
+    },
+    {
+      "path": "licenses/low-level-dev-MIT.txt",
+      "sha256": "bff4c77f3ad34eeec1f1b00dc894d8f65ec529232cf1d9cec9f6429ba39069d7"
+    },
+    {
+      "path": "licenses/mcu-skills-MIT.txt",
+      "sha256": "07e040d3d663fe9e074226d8f259f1b37e4813d39c70bcb6033df63be6014031"
+    },
+    {
+      "path": "manual/api.md",
+      "sha256": "bb453ec5a7178eee09c7040c3b6b85fe4099477d0a53914411dad0820da6eaf3"
+    },
+    {
+      "path": "manual/boards.md",
+      "sha256": "f7f6fb13bb7d16102b22b80503b738dc390ef9f3e7ec0abdc813683bf24aaf45"
+    },
+    {
+      "path": "manual/cases/esp-project.md",
+      "sha256": "574c828b08325e5b413efa817555ad568c6fb4b05fe7f918ea0ba834c721eb48"
+    },
+    {
+      "path": "manual/cases/keil-projects.md",
+      "sha256": "7fd538792eb42b066759de03fec6f13f5db5d2a05de7e71bad2ce8785b316770"
+    },
+    {
+      "path": "manual/cases/lagebili.md",
+      "sha256": "26a6e172afb6bce25b368624993e0396b03a780a7652a86bb88c0901a473b275"
+    },
+    {
+      "path": "manual/constraints.md",
+      "sha256": "8b284b53da2ad7c9dbdc8d233d4fa94d845e50cf5510cdcbad054f0d8d4e42cd"
+    },
+    {
+      "path": "manual/index.md",
+      "sha256": "fe31e75b3a9ba97a988c5d8eb39d72a0809426d9d98e61378b9ebcfe0de503f4"
+    },
+    {
+      "path": "manual/toolchain.md",
+      "sha256": "fb8605c2e5518cfb0c11983e8cb8499413a1e21411d3c957ae30a743b9e49cfb"
+    },
+    {
+      "path": "references/checks.md",
+      "sha256": "df58d1be04944bb0f61e840ed4e7283c6d92683959e46caa53077c58014ae0c9"
+    },
+    {
+      "path": "references/esp-idf-boards.md",
+      "sha256": "d5539504366d35fdcc81d0b0d6bc1f2acd470b4291d3303f8f243f393e442519"
+    },
+    {
+      "path": "references/freertos-debug.md",
+      "sha256": "4cf7b8de21fb931ec3dd33e2786bf50c42d90d61d5c00346acecf9934ed5599b"
+    },
+    {
+      "path": "references/implementation.md",
+      "sha256": "912cba65c9167c301bac499bf60430a20500d200ea2bf78182928048e41e2c62"
+    },
+    {
+      "path": "references/mcu-modules.md",
+      "sha256": "5264522ae0d436460821ff466b9b08f2f9af1384a4c321e5138bf15dc79bc4ff"
+    },
+    {
+      "path": "references/readability.md",
+      "sha256": "06f27145ec0849c63c992d4e88d4e0b9ddaa05a409473185884daff5a3e25d79"
+    },
+    {
+      "path": "references/sources.md",
+      "sha256": "9a7178a3282f2033c434b5391df018faedb94965fe2aaf17a8f9cb960e79f14f"
+    },
+    {
+      "path": "references/stm32-keil.md",
+      "sha256": "8a4df3ce3aebe43e13dbcd6bae14c8cc579dee36c264a4b487c286a560b33bf5"
+    },
+    {
+      "path": "scripts/check_kconfig_cmake.py",
+      "sha256": "1b24c571aab1a12dc89352c521be324486223015134d3f82c1ec5fc478375435"
+    },
+    {
+      "path": "scripts/inspect_keil.py",
+      "sha256": "c11f5c97f54ad20fccba7f23425de65891a4e08767a05a1e9898f6152a3418fe"
+    }
+  ]
+}

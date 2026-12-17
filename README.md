@@ -4,11 +4,13 @@
 
 ## 安装到 Windows 本地 Codex
 
-1. 将 [安装程序](Install-Embedded-Firmware.cmd) 和 [技能压缩包](embedded-firmware-style-general-lgbl.zip) 下载到同一文件夹。也可以从 GitHub 下载整个仓库并解压。请保留里面的技能压缩包及其文件名。
-2. 查看脚本内容并确认来源后，双击 `Install-Embedded-Firmware.cmd`。它在本机校验压缩包的 SHA-256 和 333 个文件，安装到当前用户的 `%CODEX_HOME%\skills\embedded-firmware-style`。未设置 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\skills\embedded-firmware-style`。
-3. 在 Codex 新对话中输入 `$embedded-firmware-style` 并描述任务。若检测到同名但不同内容的文件，安装程序会停止，保留原有文件。
+1. [下载整个仓库](https://github.com/zhu987655-create/skill/archive/refs/heads/main.zip) 并解压一层。保留同一目录下的 [安装程序](Install-Embedded-Firmware.cmd)、[发布清单](manifest.json) 和清单中 `archive` 指定的 ZIP。里面的 ZIP 保持原样。
+2. 确认文件来自可信的同一版本后，双击 `Install-Embedded-Firmware.cmd`。安装器使用 Windows PowerShell，在本机校验整个 ZIP、文件列表和逐项 SHA-256。安装无需 Python 或网络。
+3. 安装到当前用户的 `%CODEX_HOME%\skills\embedded-firmware-style`。未设置 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\skills\embedded-firmware-style`。在 Codex 新对话中输入 `$embedded-firmware-style` 并描述任务。
 
-也可手动解压技能压缩包，将其中的 `embedded-firmware-style` 整个目录放入自己的 Codex 技能目录。避免同时安装两份。
+**已有安装**  再次运行只做校验。已有文件被修改、缺失或多出文件时，程序会停止并保留原目录。需要替换版本时，先将旧目录完整备份到技能目录之外，再运行安装器。不要同时保留两份可被 Codex 扫描到的技能。
+
+**校验失败**  先重新下载同一次提交的安装程序、清单和 ZIP。清单可发现损坏、漏文件和混用版本，无法证明被同时替换的清单与 ZIP 来自可信发布者。请从可信仓库获取文件。
 
 ## 示例
 
@@ -32,10 +34,17 @@
 
 [来源说明](embedded-firmware-style/references/sources.md)列出了引用的技术资料和案例。[许可目录](embedded-firmware-style/licenses/)保留上游许可文本。引用的工程案例提供分析与链接，使用第三方资料时请遵守对应许可。
 
-## 文件校验
+## 维护与发布
 
-`embedded-firmware-style-general-lgbl.zip` 的 SHA-256 值为
+在 `embedded-firmware-style/` 中修改源码。完成后，在仓库根目录用 Python 3.9 或更新版本运行以下命令，只需标准库。
 
-```text
-5e941c47a1dfdc937180d15564ca4298f6ff6934ff6a0f03d198cf44f6e72c8c
+```powershell
+python tools/package_release.py
+python tools/package_release.py --check
 ```
+
+第一条命令重新打包，逐项对照源码后生成 [manifest.json](manifest.json)。第二条命令只读核对源码、ZIP 和清单，发现差异时以非零状态退出。发布时将源码、ZIP 和清单放进同一次提交。直接修改 GitHub 上的源码不会自动重建 ZIP。
+
+- `archive` 记录当前包名。需要换名时使用 `python tools/package_release.py --archive next.zip`，下次打包会沿用新名称。旧 ZIP 由维护者决定是否保留。
+- `version` 用 ZIP 的 SHA-256 前 16 位生成简短标识，实际校验使用完整的 `sha256`。文件数 `fileCount` 和逐文件记录 `files` 都从本次源码生成。
+- 在 Windows 上运行 `python tools/test_release.py -v` 可用临时目录测试发布和安装流程，不改动当前用户的安装。
